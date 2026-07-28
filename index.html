@@ -1,0 +1,957 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FT MARKING | Crecimiento e Ingeniería para Clínicas</title>
+    <meta name="description" content="Transformamos vistas en pacientes agendados para su consulta médica mediante ingeniería de datos y estrategias de crecimiento avanzadas.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <!-- AOS (Animate On Scroll) CSS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <!-- Tailwind CSS con Configuración Extendida -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            blue: '#0A337A', 
+                            accent: '#2563EB', 
+                            black: '#0F0F0F', 
+                            gray: '#F8F9FA', 
+                            whatsapp: '#25D366' 
+                        }
+                    },
+                    fontFamily: {
+                        cinzel: ['"Cinzel"', 'serif'],
+                        serif: ['"Playfair Display"', 'serif'],
+                        sans: ['"Inter"', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        'premium': '0 10px 40px -10px rgba(10, 51, 122, 0.08)',
+                        'modal': '0 25px 50px -12px rgba(10, 51, 122, 0.25)',
+                        'glow': '0 0 25px rgba(37, 99, 235, 0.3)',
+                    },
+                    animation: {
+                        'infinite-scroll': 'infinite-scroll 30s linear infinite',
+                        'gradient-x': 'gradient-x 3s ease infinite',
+                    },
+                    keyframes: {
+                        'infinite-scroll': {
+                            from: { transform: 'translateX(0)' },
+                            to: { transform: 'translateX(-50%)' },
+                        },
+                        'gradient-x': {
+                            '0%, 100%': {
+                                'background-size': '200% 200%',
+                                'background-position': 'left center'
+                            },
+                            '50%': {
+                                'background-size': '200% 200%',
+                                'background-position': 'right center'
+                            },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        .glass-nav { background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(12px); }
+        .glass-modal { background: rgba(15, 15, 15, 0.85); backdrop-filter: blur(10px); }
+        
+        .fade-in-up { animation: fadeInUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes borderPulse {
+            0%, 100% { border-color: rgba(37, 99, 235, 0.3); box-shadow: 0 0 15px rgba(37, 99, 235, 0.1); }
+            50% { border-color: rgba(37, 99, 235, 0.8); box-shadow: 0 0 35px rgba(37, 99, 235, 0.4); }
+        }
+        .search-glow { animation: borderPulse 3s infinite; transition: all 0.3s ease; border-width: 2px; }
+        .search-glow:focus-within { animation: none; border-color: #2563EB; box-shadow: 0 0 40px rgba(37, 99, 235, 0.4); }
+
+        .autocomplete-list { max-height: 280px; overflow-y: auto; scrollbar-width: thin; }
+        .autocomplete-list::-webkit-scrollbar { width: 6px; }
+        .autocomplete-list::-webkit-scrollbar-track { background: #f8f9fa; border-radius: 8px; }
+        .autocomplete-list::-webkit-scrollbar-thumb { background-color: #CBD5E1; border-radius: 8px; }
+        .autocomplete-list::-webkit-scrollbar-thumb:hover { background-color: #94a3b8; }
+
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="font-sans text-brand-black bg-white antialiased selection:bg-brand-accent selection:text-white relative">
+
+    <header class="fixed w-full top-0 z-40 glass-nav border-b border-gray-100 transition-all duration-300" id="navbar">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20 md:h-22">
+                
+                <!-- Logo modificado con tamaño incrementado para perfecta legibilidad -->
+                <div class="flex-shrink-0 cursor-pointer" onclick="window.scrollTo(0,0)">
+                    <img src="https://media.licdn.com/dms/image/v2/D4D03AQFGkrKIfarMXA/profile-displayphoto-crop_800_800/B4DZ.qfSc2GkAM-/0/1785271757038?e=1786579200&v=beta&t=YkkwqqrLwES8-rMy1310hn9BxTco9Kt17LuABJ0uVTU" alt="Logo" class="h-16 md:h-[72px] w-auto object-contain rounded-full" referrerpolicy="no-referrer">
+                </div>
+
+                <nav class="hidden md:flex space-x-8 items-center">
+                    <a href="#simulador" class="text-sm font-semibold text-gray-700 hover:text-brand-accent transition-colors">Simulador</a>
+                    <a href="#liderazgo" class="text-sm font-semibold text-gray-700 hover:text-brand-accent transition-colors">Liderazgo UC</a>
+                    <a href="#contacto" class="text-sm font-bold bg-brand-blue text-white px-5 py-2.5 rounded-full hover:bg-brand-accent transition-colors shadow-md hover:shadow-lg hover:-translate-y-0.5 transform">Agendar Cita</a>
+                </nav>
+
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-brand-blue focus:outline-none p-2">
+                        <i class="ph ph-list text-3xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-100 absolute w-full shadow-lg">
+            <div class="px-4 pt-2 pb-6 space-y-1">
+                <a href="#simulador" class="block px-3 py-4 text-base font-medium text-gray-800 border-b border-gray-50">Simulador de Estrategias</a>
+                <a href="#liderazgo" class="block px-3 py-4 text-base font-medium text-gray-800 border-b border-gray-50">Liderazgo UC</a>
+                <a href="#contacto" class="block px-3 py-4 text-base font-bold text-brand-blue">Agendar Cita</a>
+            </div>
+        </div>
+    </header>
+
+    <section class="relative pt-28 pb-16 md:pt-36 md:pb-24 bg-brand-gray overflow-hidden flex flex-col justify-center items-center text-center px-4 sm:px-6 lg:px-8">
+        <div class="absolute top-0 right-0 -mt-20 -mr-20 w-80 h-80 bg-brand-accent opacity-5 rounded-full blur-3xl"></div>
+        <div class="absolute bottom-0 left-0 -mb-20 -ml-20 w-80 h-80 bg-brand-blue opacity-5 rounded-full blur-3xl"></div>
+
+        <div class="relative z-10 max-w-4xl mx-auto" data-aos="fade-up" data-aos-duration="1000">
+            
+            <h1 class="text-3xl sm:text-4xl md:text-5xl lg:text-[3.8rem] font-serif font-bold text-brand-black leading-[1.12] mb-6">
+                Transformamos <span class="text-brand-accent">vistas de redes sociales</span> en <span class="text-brand-accent">pacientes agendados</span> para su marca personal médica
+            </h1>
+            
+            <div class="max-w-3xl mx-auto mb-10">
+                <p class="text-base md:text-lg text-gray-600 font-medium leading-relaxed mb-6">
+                    Diseñamos y escalamos ecosistemas de atracción mediante ingeniería de datos, marketing y optimización de contenido en:
+                </p>
+                <div class="flex flex-wrap justify-center items-center gap-4 md:gap-6">
+                    <div class="flex items-center gap-2 bg-white px-5 py-3 rounded-full shadow-sm border border-gray-100 hover:shadow-md hover:border-brand-accent transition-all">
+                        <i class="ph-fill ph-instagram-logo text-2xl text-[#E1306C]"></i>
+                        <span class="font-bold text-brand-black text-sm">Instagram</span>
+                    </div>
+                    <div class="flex items-center gap-2 bg-white px-5 py-3 rounded-full shadow-sm border border-gray-100 hover:shadow-md hover:border-brand-accent transition-all">
+                        <i class="ph-fill ph-tiktok-logo text-2xl text-black"></i>
+                        <span class="font-bold text-brand-black text-sm">TikTok Ads</span>
+                    </div>
+                    <div class="flex items-center gap-2 bg-white px-5 py-3 rounded-full shadow-sm border border-gray-100 hover:shadow-md hover:border-brand-accent transition-all">
+                        <i class="ph-fill ph-linkedin-logo text-2xl text-[#0A66C2]"></i>
+                        <span class="font-bold text-brand-black text-sm">LinkedIn</span>
+                    </div>
+                    <div class="flex items-center gap-2 bg-white px-5 py-3 rounded-full shadow-sm border border-gray-100 hover:shadow-md hover:border-brand-whatsapp transition-all">
+                        <i class="ph-fill ph-whatsapp-logo text-2xl text-brand-whatsapp"></i>
+                        <span class="font-bold text-brand-black text-sm">WhatsApp</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="flex flex-col items-center justify-center gap-4">
+                <a href="#simulador" class="w-full sm:w-auto min-w-[320px] px-8 py-4 bg-brand-blue text-white font-bold text-lg rounded-full hover:bg-brand-accent transition-all duration-300 shadow-lg hover:shadow-xl hover:-translate-y-1 text-center">
+                    Ejemplos de Ideas de Contenido Para Sus Redes Sociales
+                </a>
+                <a href="#liderazgo" class="w-full sm:w-auto min-w-[320px] px-8 py-4 bg-white text-brand-black border border-gray-200 font-bold text-lg rounded-full hover:border-brand-accent hover:text-brand-accent transition-all duration-300 shadow-sm text-center">
+                    Conocer al Equipo UC
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section id="simulador" class="py-16 md:py-20 bg-white relative z-30">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 relative z-20">
+            <div class="text-center mb-10" data-aos="fade-up">
+                <h2 class="text-2xl md:text-3xl font-serif font-bold text-brand-blue mb-3">
+                    Genere el guion para su próxima publicación viral en redes sociales
+                </h2>
+                <p class="text-gray-600 text-base md:text-lg max-w-2xl mx-auto">
+                    Descubra los conceptos, ganchos y ángulos psicológicos clave que diferencian y convierten a los espectadores en pacientes listos para agendar su hora.
+                </p>
+            </div>
+
+            <div class="relative w-full z-30 max-w-3xl mx-auto" data-aos="zoom-in" data-aos-delay="100">
+                <div class="relative bg-white rounded-2xl search-glow shadow-premium z-40">
+                    <div class="absolute inset-y-0 left-0 pl-6 flex items-center pointer-events-none z-10">
+                        <i class="ph-bold ph-magnifying-glass text-2xl text-brand-accent"></i>
+                    </div>
+                    <input type="text" id="specialty-search" placeholder="Ej: Cardiología, Dermatología, Pediatría..." autocomplete="off"
+                        class="w-full pl-16 pr-6 py-6 bg-transparent focus:ring-0 focus:outline-none text-brand-black font-bold text-xl md:text-2xl placeholder-gray-400 rounded-2xl">
+                    
+                    <ul id="autocomplete-results" class="absolute left-0 right-0 z-50 w-full bg-white border border-gray-100 rounded-2xl mt-2 shadow-2xl autocomplete-list hidden opacity-0 transition-opacity duration-200">
+                        <!-- Rellenado dinámicamente -->
+                    </ul>
+                </div>
+                
+                <div id="strategy-result-container" class="hidden mt-8 relative z-10">
+                    <div class="bg-brand-gray border border-gray-200 rounded-3xl p-6 md:p-8 shadow-sm">
+                        <div class="flex items-center justify-between mb-6 pb-4 border-b border-gray-200">
+                            <h3 class="font-serif text-2xl md:text-3xl font-bold text-brand-blue">
+                                <span id="display-specialty" class="underline decoration-brand-accent/40 decoration-4"></span>
+                            </h3>
+                            <span class="text-xs md:text-sm font-bold bg-blue-100 text-brand-accent px-3 py-1 rounded-full uppercase tracking-wider">
+                                Estrategia CRO
+                            </span>
+                        </div>
+
+                        <div id="strategy-card" class="space-y-6">
+                            <!-- Contenido inyectado por JS -->
+                        </div>
+
+                        <div class="mt-8 pt-6 border-t border-gray-200">
+                            <button id="btn-refresh-idea" class="w-full group relative overflow-hidden flex items-center justify-center gap-3 px-8 py-4 bg-gradient-to-r from-brand-blue via-brand-accent to-brand-blue bg-[length:200%_auto] animate-gradient-x text-white font-bold text-lg rounded-xl shadow-lg hover:shadow-xl transition-all duration-300">
+                                <span>⚡ Descubrir otra estrategia de captación</span>
+                                <i class="ph-bold ph-arrows-clockwise text-xl group-hover:rotate-180 transition-transform duration-500"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="liderazgo" class="py-16 md:py-20 bg-white relative z-10 overflow-hidden">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            
+            <div class="text-center max-w-3xl mx-auto mb-12" data-aos="fade-up">
+                <div class="inline-flex items-center justify-center gap-3 bg-brand-gray border border-gray-200 rounded-full px-5 py-2 mb-4">
+                    <i class="ph-fill ph-student text-brand-accent text-xl"></i>
+                    <span class="text-xs md:text-sm font-bold text-brand-blue uppercase tracking-widest">
+                        Pontificia Universidad Católica de Chile
+                    </span>
+                </div>
+                <h2 class="text-2xl md:text-4xl font-serif font-bold text-brand-blue mb-4">
+                    Liderazgo, Rigor Analítico e Ingeniería
+                </h2>
+                <p class="text-gray-600 text-base md:text-lg">
+                    Consultora fundada por líderes formados en la Escuela de Ingeniería de mayor prestigio en el país, aplicando pensamiento estructurado al crecimiento médico.
+                </p>
+            </div>
+
+            <!-- Contenedor Grid Principal de Fundadores -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 max-w-5xl mx-auto mb-12 items-stretch">
+                
+                <!-- Perfil: Fernando Aros -->
+                <div class="bg-brand-gray p-6 md:p-8 rounded-[2rem] border border-gray-100 hover:shadow-lg transition-shadow duration-300 flex flex-col md:flex-row gap-6 items-center md:items-start text-center md:text-left h-full" data-aos="fade-up" data-aos-delay="100">
+                    <div class="flex-shrink-0 relative">
+                        <img src="https://media.licdn.com/dms/image/v2/D4D03AQFaJcPJbb1wKg/profile-displayphoto-crop_800_800/B4DZ5sWeteI4AM-/0/1779934294913?e=1786579200&v=beta&t=pi4DcdurTsgigXIOQSQzUADMt--r55-VktXHzT20YAs" alt="Fernando Aros" class="w-32 h-32 md:w-36 md:h-36 rounded-full object-cover shadow-md border-4 border-white" />
+                        <a href="https://www.linkedin.com/in/fernando-aros-godoy-846032296/" target="_blank" rel="noopener noreferrer" class="absolute -bottom-2 -right-1 bg-brand-blue text-white w-9 h-9 rounded-full flex items-center justify-center border-2 border-white hover:bg-brand-accent transition-colors hover:scale-110 transform duration-300">
+                            <i class="ph-fill ph-linkedin-logo text-lg"></i>
+                        </a>
+                    </div>
+                    
+                    <div class="flex flex-col h-full w-full">
+                        <h3 class="text-xl md:text-2xl font-bold text-brand-black mb-1">
+                            <a href="https://www.linkedin.com/in/fernando-aros-godoy-846032296/" target="_blank" rel="noopener noreferrer" class="hover:text-brand-accent transition-colors">Fernando Aros</a>
+                        </h3>
+                        <p class="text-brand-accent font-bold text-xs md:text-sm uppercase tracking-wide mb-3">Ingeniero Civil Industrial UC</p>
+                        
+                        <p class="text-gray-600 text-sm leading-relaxed text-justify flex-grow mb-6">
+                            Especialista en Growth, analítica aplicada y operaciones corporativas. Posee sólida experiencia en consultoría estratégica para firmas multinacionales de ingeniería y aceleración comercial data-driven en e-commerce líderes. Como <strong>VicePresidente de CEIINS UC</strong>, dirigió la toma de decisiones y vinculación institucional. En Pontem Consulting Club UC lideró <strong>Gestión de Personas</strong>. Complementa su formación en la Escuela de Ingeniería con el <strong>Magíster en Políticas Públicas UC</strong>.
+                        </p>
+                        
+                        <div class="mt-auto pt-4 text-center md:text-left">
+                            <a href="https://www.linkedin.com/in/fernando-aros-godoy-846032296/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center px-5 py-2.5 border-2 border-brand-blue text-brand-blue font-bold text-xs md:text-sm rounded-full hover:bg-brand-blue hover:text-white transition-all duration-300 group shadow-sm hover:shadow-md">
+                                Conoce más sobre Fernando
+                                <i class="ph-bold ph-arrow-right ml-2 group-hover:translate-x-1 transition-transform"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Perfil: Tomás Echeverría -->
+                <div class="bg-brand-gray p-6 md:p-8 rounded-[2rem] border border-gray-100 hover:shadow-lg transition-shadow duration-300 flex flex-col md:flex-row gap-6 items-center md:items-start text-center md:text-left h-full" data-aos="fade-up" data-aos-delay="200">
+                    <div class="flex-shrink-0 relative">
+                        <img src="https://media.licdn.com/dms/image/v2/D4E03AQHQFZYwiqOXng/profile-displayphoto-shrink_800_800/B4EZXf_Rc9HgAc-/0/1743219662250?e=1786579200&v=beta&t=fdTiaWiddw01L8JALDEOxVenZ5GdQM1Zoo_NI2o2oZM" alt="Tomás Echeverría" class="w-32 h-32 md:w-36 md:h-36 rounded-full object-cover shadow-md border-4 border-white" />
+                        <a href="https://www.linkedin.com/in/tomas-jesus-echeverria-a708a51a9/" target="_blank" rel="noopener noreferrer" class="absolute -bottom-2 -right-1 bg-brand-blue text-white w-9 h-9 rounded-full flex items-center justify-center border-2 border-white hover:bg-brand-accent transition-colors hover:scale-110 transform duration-300">
+                            <i class="ph-fill ph-linkedin-logo text-lg"></i>
+                        </a>
+                    </div>
+                    
+                    <div class="flex flex-col h-full w-full">
+                        <h3 class="text-xl md:text-2xl font-bold text-brand-black mb-1">
+                            <a href="https://www.linkedin.com/in/tomas-jesus-echeverria-a708a51a9/" target="_blank" rel="noopener noreferrer" class="hover:text-brand-accent transition-colors">Tomás Echeverría</a>
+                        </h3>
+                        <p class="text-brand-accent font-bold text-xs md:text-sm uppercase tracking-wide mb-3">Ingeniero Civil Industrial UC</p>
+                        
+                        <p class="text-gray-600 text-sm leading-relaxed text-justify flex-grow mb-6">
+                            Estratega organizacional, especialista en escalamiento operacional y marketing. Posee una sólida trayectoria en consultoría estratégica y optimización de procesos orientada a organizaciones públicas y empresas en rápida expansión. Como <strong>Presidente de CEIINS UC</strong>, lideró la gestión y dirección de equipos de alto rendimiento. En Pontem Consulting Club UC aplicó su rigor de la Escuela de Ingeniería diseñando <strong>estrategias de captación</strong> de alto impacto para negocios de salud.
+                        </p>
+                        
+                        <div class="mt-auto pt-4 text-center md:text-left">
+                            <a href="https://www.linkedin.com/in/tomas-jesus-echeverria-a708a51a9/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center px-5 py-2.5 border-2 border-brand-blue text-brand-blue font-bold text-xs md:text-sm rounded-full hover:bg-brand-blue hover:text-white transition-all duration-300 group shadow-sm hover:shadow-md">
+                                Conoce más sobre Tomás
+                                <i class="ph-bold ph-arrow-right ml-2 group-hover:translate-x-1 transition-transform"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-5xl mx-auto mb-8 items-stretch" data-aos="fade-up">
+                <div class="border-l-4 border-brand-accent pl-5 py-2 flex flex-col h-full">
+                    <h4 class="text-base md:text-lg font-bold text-brand-blue mb-2">
+                        <a href="https://www.instagram.com/ceiins/" target="_blank" rel="noopener noreferrer" class="hover:text-brand-accent transition-all">CEIINS UC</a>
+                    </h4>
+                    <p class="text-xs md:text-sm text-gray-600 leading-relaxed text-justify flex-grow mb-4">
+                        Experiencia directiva en el Capítulo (Centro de Alumnos) de Ingeniería Industrial y de Sistemas de la Pontificia Universidad Católica de Chile. Gestión orientada a la articulación de equipos de alta exigencia, desarrollo de proyectos estratégicos y ejercicio de un liderazgo estudiantil capaz de generar un impacto directo y medible al interior de la facultad.
+                    </p>
+                    <div class="mt-auto">
+                         <a href="https://www.instagram.com/ceiins/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center text-brand-blue font-bold text-xs md:text-sm hover:text-brand-accent transition-colors group">
+                            Conozca más sobre CEIINS UC
+                            <i class="ph-bold ph-arrow-right ml-1 group-hover:translate-x-1 transition-transform"></i>
+                        </a>
+                    </div>
+                </div>
+                <div class="border-l-4 border-brand-blue pl-5 py-2 flex flex-col h-full">
+                    <h4 class="text-base md:text-lg font-bold text-brand-blue mb-2">
+                        <a href="https://www.instagram.com/pontemconsultingclub/" target="_blank" rel="noopener noreferrer" class="hover:text-brand-accent transition-all">Pontem Consulting Club UC</a>
+                    </h4>
+                    <p class="text-xs md:text-sm text-gray-600 leading-relaxed text-justify flex-grow mb-4">
+                        Formación alineada con la visión de servir como puente entre el rigor analítico y la resolución de problemas del mundo real. Experiencia forjada mediante el entrenamiento directo, colaboración estratégica y exposición a las exigentes metodologías propias de consultoras globales de primer nivel (Tier-1) como McKinsey & Company, Bain & Company y BCG.
+                    </p>
+                    <div class="mt-auto">
+                         <a href="https://www.instagram.com/pontemconsultingclub/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center text-brand-blue font-bold text-xs md:text-sm hover:text-brand-accent transition-colors group">
+                            Conozca más sobre Pontem UC
+                            <i class="ph-bold ph-arrow-right ml-1 group-hover:translate-x-1 transition-transform"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="por-que-elegir" class="py-16 md:py-20 bg-brand-gray border-t border-gray-100 relative">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-12" data-aos="fade-up">
+                <h2 class="text-2xl md:text-4xl font-serif font-bold text-brand-blue mb-3">
+                    ¿Por qué elegir FT MARKING?
+                </h2>
+                <p class="text-gray-600 text-base md:text-lg">
+                    Cerramos la brecha entre su excelencia médica y la rentabilidad de su consulta, aplicando un estricto rigor de ingeniería.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6" data-aos="fade-up" data-aos-delay="100">
+                <div class="bg-white p-8 rounded-3xl shadow-sm border border-gray-100 flex flex-col items-center text-center hover:shadow-md transition-shadow duration-300">
+                    <span class="text-4xl font-cinzel font-bold text-brand-black mb-3">F/T</span>
+                    <h4 class="font-bold text-brand-accent text-lg mb-2">Featuring</h4>
+                    <p class="text-sm text-gray-600 leading-relaxed">Construimos sinergias estratégicas que transforman el alcance de sus redes sociales en conversiones financieras reales. Atrás quedó la frustración de acumular reproducciones sin impacto en su consulta médica. <em class="not-italic font-bold text-brand-blue block mt-2">Deje de medir su éxito en "me gusta" y comience a medirlo en pacientes reales agendados.</em></p>
+                </div>
+                <div class="bg-white p-8 rounded-3xl shadow-sm border border-gray-100 flex flex-col items-center text-center hover:shadow-md transition-shadow duration-300">
+                    <span class="text-3xl font-sans font-black tracking-widest text-brand-black mb-4 mt-1">MARK</span>
+                    <h4 class="font-bold text-brand-accent text-lg mb-2">Marketing</h4>
+                    <p class="text-sm text-gray-600 leading-relaxed">Ejecutamos tácticas de marketing digital orientadas a construir una marca personal sólida e influyente en redes sociales. Nuestra estrategia de contenidos está diseñada exclusivamente para transformar el alto volumen de reproducciones y alcance en un flujo constante de pacientes reales agendados. <em class="not-italic font-bold text-brand-blue block mt-2">Escalamos su prestigio profesional y volumen de consultas sin interrumpir ni un solo minuto de su valioso tiempo clínico.</em></p>
+                </div>
+                <div class="bg-white p-8 rounded-3xl shadow-sm border border-gray-100 flex flex-col items-center text-center hover:shadow-md transition-shadow duration-300">
+                    <span class="text-3xl font-sans font-black tracking-widest text-brand-blue mb-4 mt-1">ING</span>
+                    <h4 class="font-bold text-brand-accent text-lg mb-2">Ingeniería Aplicada</h4>
+                    <p class="text-sm text-gray-600 leading-relaxed">Aplicamos la excelencia y el rigor metodológico de la Escuela de Ingeniería UC para optimizar datos y procesos, garantizando un crecimiento escalable y éticamente intachable. <em class="not-italic font-bold text-brand-blue block mt-2">Convertimos la imprevisibilidad de las redes sociales en un ecosistema de negocios exacto y medible.</em></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contacto" class="py-16 md:py-20 bg-white relative border-t border-gray-100">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            
+            <div class="bg-brand-blue rounded-[2.5rem] p-8 md:p-12 shadow-modal text-center relative overflow-hidden" data-aos="zoom-in">
+                
+                <div class="absolute top-0 right-0 -mt-16 -mr-16 w-64 h-64 bg-brand-accent opacity-20 rounded-full blur-3xl"></div>
+                <div class="absolute bottom-0 left-0 -mb-16 -ml-16 w-64 h-64 bg-white opacity-5 rounded-full blur-3xl"></div>
+                
+                <h2 class="text-2xl md:text-3xl font-serif font-bold text-white mb-4 relative z-10">
+                    Transforme su especialidad en un activo digital rentable
+                </h2>
+                <p class="text-blue-100 text-base md:text-lg max-w-2xl mx-auto mb-8 relative z-10 leading-relaxed">
+                    Conversemos sobre los próximos pasos. Nuestro equipo de ingenieros le acompañará en una evaluación para comprender las necesidades de su marca personal médica y diseñar, junto a usted, una estructura de crecimiento alineada con sus objetivos profesionales, orientada a <strong class="font-bold underline decoration-brand-accent/60 decoration-2 text-white">transformar las vistas en redes sociales</strong> en <strong class="font-bold underline decoration-brand-accent/60 decoration-2 text-white">pacientes reales y citas agendadas.</strong>
+                </p>
+                
+                <div class="flex flex-col sm:flex-row justify-center items-center gap-4 relative z-10">
+                    <a href="https://wa.me/56967203974?text=Hola,%20me%20gustar%C3%ADa%20conocer%20c%C3%B3mo%20pueden%20ayudarme%20a%20fortalecer%20mi%20marca%20personal%20m%C3%A9dica%20en%20redes%20sociales,%20atraer%20a%20m%C3%A1s%20pacientes%20y%20aumentar%20mis%20reservas" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto flex items-center justify-center gap-2 px-7 py-3.5 bg-brand-whatsapp text-white font-bold text-base rounded-full hover:bg-[#1EBE5C] transition-all shadow-lg hover:shadow-xl hover:-translate-y-0.5">
+                        <i class="ph-bold ph-whatsapp-logo text-xl"></i>
+                        Agendar vía WhatsApp
+                    </a>
+                    <a href="mailto:ftmarking@gmail.com?subject=Consulta%20sobre%20Consultor%C3%ADa%20de%20Marca%20Personal%20M%C3%A9dica&body=Hola%20equipo%20de%20FT%20MARKING,%0D%0A%0D%0AMe%20gustar%C3%ADa%20solicitar%20informaci%C3%B3n%20sobre%20sus%20servicios%20de%20crecimiento%20e%20ingenier%C3%ADa%20m%C3%A9dica%20para%20potenciar%20mi%20marca%20personal.%0D%0A%0D%0AQuedo%20atento/a%20a%20sus%20comentarios.%0D%0A%0D%0ASaludos%20cordiales." class="w-full sm:w-auto flex items-center justify-center gap-2 px-7 py-3.5 bg-white text-brand-blue font-bold text-base rounded-full hover:bg-gray-50 hover:text-brand-accent transition-all shadow-lg hover:shadow-xl hover:-translate-y-0.5">
+                        <i class="ph-bold ph-envelope-simple text-xl"></i>
+                        ftmarking@gmail.com
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <footer class="bg-brand-black py-10">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-6 border-b border-gray-800 pb-6 mb-6">
+            
+            <div class="flex flex-col items-center justify-center leading-none bg-white p-3 rounded-lg">
+                <div class="font-cinzel text-3xl font-bold tracking-tight">
+                    <span class="text-brand-black">F</span><span class="text-brand-blue">T</span>
+                </div>
+                <div class="w-full h-[1px] bg-gray-300 my-1"></div>
+                <div class="font-sans text-[7px] tracking-[0.4em] font-black">
+                    <span class="text-brand-black ml-1">MARK</span><span class="text-brand-blue">ING</span>
+                </div>
+            </div>
+            
+            <p class="text-gray-400 text-sm text-center md:text-left">
+                &copy; <span id="year"></span> FT MARKING. Consultora especializada en expansión, marketing, estrategias publicitarias e ingeniería.
+            </p>
+            
+            <div class="flex gap-4">
+                <a href="https://wa.me/56967203974?text=Hola,%20me%20gustar%C3%ADa%20conocer%20c%C3%B3mo%20pueden%20ayudarme%20a%20fortalecer%20mi%20marca%20personal%20m%C3%A9dica%20en%20redes%20sociales,%20atraer%20a%20m%C3%A1s%20pacientes%20y%20aumentar%20mis%20reservas" target="_blank" rel="noopener noreferrer" class="w-10 h-10 bg-gray-900 rounded-full flex items-center justify-center text-gray-400 hover:text-brand-whatsapp hover:bg-gray-800 transition-colors"><i class="ph-fill ph-whatsapp-logo text-xl"></i></a>
+                <a href="mailto:ftmarking@gmail.com?subject=Consulta%20sobre%20Consultor%C3%ADa%20de%20Marca%20Personal%20M%C3%A9dica&body=Hola%20equipo%20de%20FT%20MARKING,%0D%0A%0D%0AMe%20gustar%C3%ADa%20solicitar%20informaci%C3%B3n%20sobre%20sus%20servicios%20de%20crecimiento%20e%20ingenier%C3%ADa%20m%C3%A9dica%20para%20potenciar%20mi%20marca%20personal.%0D%0A%0D%0AQuedo%20atento/a%20a%20sus%20comentarios.%0D%0A%0D%0ASaludos%20cordiales." class="w-10 h-10 bg-gray-900 rounded-full flex items-center justify-center text-gray-400 hover:text-brand-accent hover:bg-gray-800 transition-colors"><i class="ph-fill ph-envelope-simple text-xl"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal de Conversión CRO -->
+    <div id="conversion-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 glass-modal hidden opacity-0 transition-opacity duration-300">
+        <div class="bg-white rounded-3xl shadow-modal w-full max-w-md overflow-hidden transform scale-95 transition-transform duration-300 relative border border-gray-100" id="modal-content">
+            
+            <button id="close-modal" class="absolute top-4 right-4 text-gray-400 hover:text-brand-black bg-gray-100 rounded-full p-2 transition-colors">
+                <i class="ph-bold ph-x text-lg"></i>
+            </button>
+            
+            <div class="p-8 text-center">
+                <div class="w-16 h-16 bg-blue-50 text-brand-accent rounded-full flex items-center justify-center mx-auto mb-6 border-4 border-white shadow-sm">
+                    <i class="ph-fill ph-rocket-launch text-3xl"></i>
+                </div>
+                <h3 class="font-serif text-2xl font-bold text-brand-blue mb-3 leading-tight">
+                    ¿Listo para ejecutar esta estrategia?
+                </h3>
+                <p class="text-gray-600 text-sm mb-8 leading-relaxed">
+                    Ha explorado el potencial de crecimiento de su especialidad. Hablemos de cómo implementarlo con nuestro equipo y convertir su contenido en horas agendadas reales.
+                </p>
+                
+                <a href="https://wa.me/56967203974?text=Hola,%20me%20gustar%C3%ADa%20conocer%20c%C3%B3mo%20pueden%20ayudarme%20a%20fortalecer%20mi%20marca%20personal%20m%C3%A9dica%20en%20redes%20sociales,%20atraer%20a%20m%C3%A1s%20pacientes%20y%20aumentar%20mis%20reservas" target="_blank" class="w-full flex justify-center items-center gap-2 px-6 py-4 bg-brand-whatsapp text-white font-bold rounded-xl hover:bg-[#1EBE5C] transition-all shadow-md">
+                    <i class="ph-bold ph-whatsapp-logo text-2xl"></i>
+                    Agendar Diagnóstico sin costo
+                </a>
+                <button id="close-modal-text" class="mt-4 text-sm font-bold text-gray-400 hover:text-brand-blue transition-colors">
+                    Seguir explorando por ahora
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            AOS.init({ once: true, offset: 50, duration: 600, easing: 'ease-out-cubic' });
+            document.getElementById('year').textContent = new Date().getFullYear();
+
+            const navbar = document.getElementById('navbar');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 10) {
+                    navbar.classList.add('shadow-md', 'bg-white/98');
+                    navbar.classList.remove('border-b', 'border-gray-100');
+                } else {
+                    navbar.classList.remove('shadow-md', 'bg-white/98');
+                    navbar.classList.add('border-b', 'border-gray-100');
+                }
+            });
+
+            const btn = document.getElementById('mobile-menu-btn');
+            const menu = document.getElementById('mobile-menu');
+            const icon = btn.querySelector('i');
+            btn.addEventListener('click', () => {
+                menu.classList.toggle('hidden');
+                icon.classList.toggle('ph-list');
+                icon.classList.toggle('ph-x');
+            });
+            menu.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => {
+                    menu.classList.add('hidden');
+                    icon.classList.add('ph-list');
+                    icon.classList.remove('ph-x');
+                });
+            });
+        });
+
+        const specialtiesList = [
+            "Anatomía Patológica", "Anestesiología", "Cardiología", "Cirugía General", 
+            "Cirugía Maxilofacial", "Cirugía Cardiovascular", "Cirugía de Tórax", 
+            "Cirugía Digestiva", "Cirugía Plástica", "Cirugía Pediátrica", 
+            "Cirugía Vascular", "Coloproctología", "Dermatología", "Diabetología", 
+            "Endocrinología", "Enfermedades Respiratorias", "Gastroenterología", 
+            "Genética Clínica", "Geriatría", "Ginecología Oncológica", "Ginecología Pediátrica", 
+            "Hematología", "Imagenología", "Infectología", "Inmunología", "Kinesiología", 
+            "Laboratorio Clínico", "Mastología", "Medicina Familiar", "Medicina Física", 
+            "Medicina General", "Medicina Interna", "Medicina Intensiva", "Medicina Legal", 
+            "Medicina Materno Fetal", "Medicina Nuclear", "Medicina Paliativa", "Medicina Reproductiva", 
+            "Medicina de Urgencia", "Medicina del Deporte", "Microbiología", 
+            "Nefrología", "Neonatología", "Neurocirugía", "Neurología", 
+            "Neurorradiología", "Nutrición Clínica", "Nutriología", "Obstetricia", 
+            "Odontología", "Oftalmología", "Oncología", "Ortodoncia", 
+            "Otorrinolaringología", "Pediatría", "Psicología Clínica", "Psiquiatría", 
+            "Radioterapia", "Reumatología", "Traumatología", "Urología"
+        ];
+
+        const hooksDatabase = {
+            "Anatomía Patológica": [
+                { hook: "La parte invisible detrás de un diagnóstico de cáncer que el paciente casi nunca llega a ver.", psychology: "Rompe el sesgo de opacidad. Genera fascinación y calma al mostrar el rigor científico detrás de escenas.", format: "Video B-roll del patólogo operando el microscopio/bloques de parafina con voz en off explicativa.", ads: "Posicionamiento Institucional/Laboratorio. CTA: 'Exige que tus biopsias sean analizadas por patólogos certificados.'" },
+                { hook: "¿Por qué una simple biopsia puede tardar varios días en entregar un resultado definitivo?", psychology: "Desarma la ansiedad del paciente transformando la frustración por la espera en percepción de valor y minuciosidad.", format: "Hablando a cámara frente al microscopio, mostrando los pasos de fijación y tinción histológica.", ads: "Retargeting a pacientes en espera de exámenes. CTA: 'Conoce nuestros tiempos y procesos de biopsia.'" },
+                { hook: "No confundas un tumor benigno con uno maligno sin antes revisar este estudio histológico.", psychology: "Aversión a la pérdida y miedo al autodiagnóstico incorrecto.", format: "Pantalla dividida comparando dos láminas histológicas visualmente distintas.", ads: "Tráfico a segunda opinión médica. CTA: 'Agenda la revisión de tus láminas patológicas.'" }
+            ],
+            "Anestesiología": [
+                { hook: "Hay una razón médica por la que nunca debes comer antes de una cirugía, y no es la que piensas.", psychology: "Curiosidad biológica y prevención del peligro inconsciente (broncoaspiración).", format: "Explicación dinámica con maqueta anatómica del tubo digestivo y vía aérea.", ads: "Campaña Pre-quirúrgica. CTA: 'Descarga nuestra guía de preparación anestésica.'" },
+                { hook: "El día parecía completamente normal hasta que el monitor de quirófano marcó este cambio.", psychology: "Tensión narrativa y demostración de alta competencia en situaciones críticas.", format: "Storytelling con ritmo rápido dentro de pabellón (sin pacientes), mostrando monitores de signos vitales.", ads: "Posicionamiento de Autoridad y Seguridad Quirúrgica para la clínica o equipo médico." },
+                { hook: "¿Qué es lo que realmente siente tu cuerpo mientras estás bajo anestesia general?", psychology: "Desmitificación del miedo a lo desconocido y a 'no despertar'.", format: "Tono empático, sentado en consulta pre-anestésica respondiendo la duda de forma clara.", ads: "Tráfico a Consulta Pre-anestésica. CTA: 'Reserva tu evaluación preanestésica aquí.'" }
+            ],
+            "Cardiología": [
+                { hook: "Deja de ignorar este síntoma si quieres evitar un susto grave con tu corazón.", psychology: "Urgencia y aversión a un evento agudo (infarto).", format: "Médico apuntando a la cámara con texto flotante de síntomas sutiles (fatiga inusual, presión).", ads: "Direct Response. Meta Ads geolocalizado. CTA: 'Agenda tu Chequeo Preventivo Cardiaco.'" },
+                { hook: "El error más común que comete la gente cuando empieza a sentir palpitaciones o fatiga.", psychology: "Identificación de patrones de negligencia personal.", format: "Reel en el escritorio médico mostrando un Holter de arritmia o ECG.", ads: "Conversión a WhatsApp para agendamiento de Holter/Electrocardiograma." },
+                { hook: "Guarda este video para cuando necesites saber si ese dolor de pecho es muscular o cardiaco.", psychology: "Utilidad práctica inmediata y reducción de angustia.", format: "Cuadro comparativo en pantalla (Muscular vs. Cardiaco) explicado en 30 segundos.", ads: "Contenido de Nutrición de Audiencia (Engagement) enfocado en guardar y compartir." }
+            ],
+            "Cirugía General": [
+                { hook: "Opinión impopular: no toda hernia requiere ir inmediatamente a pabellón, a menos que presente esto.", psychology: "Honestidad desinteresada; rompe el mito de que el cirujano 'solo quiere operar'.", format: "Hablando directo a cámara en tono pausado y ético.", ads: "Tráfico a Consulta de Evaluación de Hernias. CTA: 'Evalúa tu hernia con un especialista.'" },
+                { hook: "Necesitas saber esto antes de tu recuperación de una cirugía de vesícula.", psychology: "Alivio de la ansiedad post-quirúrgica y anticipación de dudas.", format: "Video corto estilo 'Guía rápida' con puntos clave en pantalla.", ads: "Retargeting a pacientes post-diagnosticados. CTA: 'Consulta por Cirugía Laparoscópica de Vesícula.'" },
+                { hook: "Cirugía laparoscópica versus cirugía abierta: ¿cuál realmente conviene más para tu caso?", psychology: "Toma de decisión informada y búsqueda de menor dolor/cicatriz.", format: "Comparación visual con instrumental de laparoscopia en mano.", ads: "Anuncio de Conversión Directa a Quirófano. CTA: 'Solicita tu presupuesto quirúrgico.'" }
+            ],
+            "Cirugía Maxilofacial": [
+                { hook: "Mira la diferencia en la mordida antes y después de una cirugía ortognática.", psychology: "Deseo de transformación estética y funcional (alivio del dolor de mordida).", format: "Transición impactante de scanner 3D o modelos de yeso Antes / Después.", ads: "Meta Ads targeting alta renta/estética. CTA: 'Agenda tu diagnóstico maxilofacial 3D.'" },
+                { hook: "Si tu mandíbula suena o duele cada vez que masticas, este video es para ti.", psychology: "Reconocimiento inmediato de un síntoma crónico normalizado.", format: "Demostración con modelo anatómico de la articulación temporomandibular (ATM).", ads: "Conversión a primera consulta de articulación mandíbula/bruxismo." },
+                { hook: "Así se soluciona una asimetría facial paso a paso en Quirófano.", psychology: "Autoridad técnica y desmitificación del proceso complejo.", format: "Animación médica 3D intercalada con explicación del especialista.", ads: "Retargeting de consideración avanzada. CTA: 'Coordina tu evaluación personalizada.'" }
+            ],
+            "Cirugía Cardiovascular": [
+                { hook: "Nunca ignores una inflamación severa en las piernas acompañada de dolor al caminar.", psychology: "Alarma sobre insuficiencia arterial o trombosis.", format: "Explicación clínica mostrando ecografía Doppler de vasos sanguíneos.", ads: "Anuncio local de detección de patología vascular. CTA: 'Reserva tu Ecodoppler vascular.'" },
+                { hook: "Así cambió la calidad de vida de este paciente tras un bypass coronario exitoso.", psychology: "Esperanza y prueba social de retorno a una vida normal.", format: "Entrevista corta o narrativa del caso (resguardando privacidad) con tomas caminando feliz.", ads: "Campaña de Marca y Alta Complejidad Hospitalaria." },
+                { hook: "Hay un detalle que cambia completamente la historia cuando operamos una arteria obstruida.", psychology: "Fascinación por la precisión tecnológica quirúrgica.", format: "Muestra de un stent o injerto coronario en tamaño real.", ads: "Tráfico a segunda opinión médica especializada." }
+            ],
+            "Cirugía de Tórax": [
+                { hook: "¿Qué tan difícil es tratar un colapso pulmonar y por qué ocurre de la nada?", psychology: "Asombro y temor a emergencias imprevistas (neumotorax).", format: "Explicación visual sobre una radiografía de tórax en el negatoscopio o pantalla.", ads: "Posicionamiento en urgencias quirúrgicas y consulta respiratoria." },
+                { hook: "Lo que ocurre detrás de cámaras cuando abordamos una nodulación pulmonar a tiempo.", psychology: "Relevancia de la detección precoz y mínima invasión.", format: "Video interactivo mostrando videotoracoscopia (VATS).", ads: "CTA: 'Pide tu revisión de escáner pulmonar con nuestro equipo.'" },
+                { hook: "No confundas un dolor torácico por postura con una complicación en la pleura.", psychology: "Diferenciación entre molestias benignas y riesgos reales.", format: "Médico tocando puntos anatómicos en un torso de modelo.", ads: "Anuncio de filtrado para consulta ambulatoria de tórax." }
+            ],
+            "Cirugía Digestiva": [
+                { hook: "Cometí el error de postergar la consulta por reflujo constante hasta que pasó esto.", psychology: "Advertencia sobre las consecuencias de la automedicación (esófago de Barrett).", format: "Storytelling empático desde el escritorio médico.", ads: "Campaña de captación para endoscopia/consulta digestiva." },
+                { hook: "3 señales de que la acidez que sientes no es normal y debería evaluarla un cirujano.", psychology: "Facilidad de autocontrol mediante lista estructurada.", format: "Texto en pantalla con el médico enumerando con los dedos.", ads: "Meta Ads enfocado en tratamiento de hernia hiatal/reflujo." },
+                { hook: "Guarda esto para cuando tengas dudas sobre el preoperatorio de una manga gástrica.", psychology: "Utilidad pura para pacientes en proceso de decisión bariátrica.", format: "Infografía hablada explicando las etapas de la dieta previa.", ads: "Retargeting a prospectos de Cirugía Bariátrica. CTA: 'Evalúa tu IMC aquí.'" }
+            ],
+            "Cirugía Plástica": [
+                { hook: "Expectativa versus realidad al recuperarte de una abdominoplastia.", psychology: "Desmitificación del proceso; genera confianza por transparencia absoluta.", format: "Muestra del proceso de inflamación semana 1 vs. mes 3 vs. mes 6.", ads: "Anuncio de alta conversión para estética corporal. CTA: 'Agenda tu valoración quirúrgica.'" },
+                { hook: "Nunca te sometas a un procedimiento estético sin revisar antes estos tres requisitos.", psychology: "Seguridad del paciente y autoridad ética (evitar intrusismo).", format: "Tono firme a cámara mostrando certificaciones médicas/conacem.", ads: "Campaña de confianza y marca personal." },
+                { hook: "¿Es realmente posible lograr un resultado natural en una rinoplastia? Te muestro los casos.", psychology: "Eliminación del miedo a un resultado 'operado' o artificial.", format: "Carrusel de fotos/videos de resultados quirúrgicos sutiles y armónicos.", ads: "Leads directos para Rinoplastia. CTA: 'Haz clic para ver más casos y cotizar.'" }
+            ],
+            "Cirugía Pediátrica": [
+                { hook: "Esta es tu señal como mamá para dejar de sobrepensar ese pequeño bulto en tu bebé.", psychology: "Validación de la culpa y alivio maternal/paternal.", format: "Tono cálido, amigable, sosteniendo un peluche o en box pediátrico.", ads: "Anuncio local a padres jóvenes. CTA: 'Reserva una consulta amigable de evaluación.'" },
+                { hook: "Esto es lo que nadie te dice sobre cómo preparar a tu hijo antes de una cirugía pequeña.", psychology: "Reducción de la angustia familiar mediante instrucciones claras.", format: "Explicación didáctica sobre cómo hablarle al niño sin asustarlo.", ads: "Tráfico a guía descargable o cita de cirugía ambulatoria infantil." },
+                { hook: "Mira cómo reaccionó este niño tras recuperarse por completo de su apendicitis.", psychology: "Emoción positiva y cierre de la historia con éxito.", format: "Video corto del pequeño jugando alegremente en su control postquirúrgico.", ads: "Branding de equipo quirúrgico infantil de confianza." }
+            ],
+            "Cirugía Vascular": [
+                { hook: "Tres cambios que puedes hacer hoy para evitar que las várices sigan empeorando.", psychology: "Empoderamiento del paciente con prevención accesible.", format: "Demostración física de ejercicios de bombeo venoso y elevación de piernas.", ads: "Captación de pacientes para tratamiento láser de várices." },
+                { hook: "Cuidado con este error común: pensar que las várices son solo un problema estético.", psychology: "Cambio de paradigma: del deseo estético a la necesidad de salud venosa.", format: "Explicación a cámara mostrando ecografía Doppler venosa.", ads: "Direct Response: CTA: 'Realiza tu Chequeo Venoso Completo.'" },
+                { hook: "Pasó de no poder caminar por dolor a recuperar su circulación con este procedimiento.", psychology: "Alivio del dolor crónico y restauración de libertad física.", format: "Transición antes/después de tratamiento endovascular o escleroterapia.", ads: "Meta Ads enfocado en adultos/adultos mayores. CTA: 'Agenda tu cita vascular.'" }
+            ],
+            "Coloproctología": [
+                { hook: "Llevaba meses postergando la consulta por vergüenza hasta que el dolor fue insoportable.", psychology: "Normalización del tabú social y empatía profunda.", format: "Conversación sincera y desmitificadora del examen físico.", ads: "Campaña discreta con enlace directo a agendamiento privado/WhatsApp." },
+                { hook: "Alguien tenía que decirlo: abusar de los laxantes de farmacia está arruinando tu colon.", psychology: "Confrontación saludable que cuestiona hábitos automedicados.", format: "Explicación clínica del intestino perezoso usando un diagrama.", ads: "Tráfico a consulta especialista en piso pélvico/coloproctología." },
+                { hook: "¿Cómo saber si el sangrado es por hemorroides o por algo mucho más serio?", psychology: "Detección precoz de patologías graves (cáncer colorrectal) vs. benignas.", format: "Video en box explicativo distinguiendo características del síntoma.", ads: "Lead Generation para Colonoscopia / Evaluación proctológica." }
+            ],
+            "Dermatología": [
+                { hook: "Deja de hacer esto si tienes acné severo: estás destruyendo tu barrera cutánea.", psychology: "Detener el daño provocado por rutinas virales erróneas.", format: "Reacción a una rutina incorrecta de redes sociales en pantalla dividida.", ads: "Anuncio directo a adolescentes/jóvenes con acné. CTA: 'Trata tu acné con ciencia.'" },
+                { hook: "Analicé el producto de rutina viral de TikTok para decirte si realmente vale la pena.", psychology: "Aprovecha el interés por una tendencia para ofrecer el criterio médico.", format: "Sosteniendo el producto viral y revisando la lista de ingredientes (INCI).", ads: "Posicionamiento como Dermatólogo actualizado. CTA: 'Consulta tu rutina médica ideal.'" },
+                { hook: "Hay un lunar en tu cuerpo que probablemente nunca has revisado con atención.", psychology: "Prevención de melanoma basada en la observación rápida (Regla ABCDE).", format: "Demostración con dermatoscopio en vivo sobre una maqueta o piel.", ads: "Campaña de Mapeo de Lunares / Dermatoscopia. CTA: 'Revisa tus lunares hoy.'" }
+            ],
+            "Diabetología": [
+                { hook: "El error número uno que cometen los pacientes al medirse la glucosa en la mañana.", psychology: "Corrección de una técnica diaria para evitar lecturas falsas.", format: "Demostración paso a paso del uso del glucómetro/sensor continuo.", ads: "Agendamiento para control de Diabetes Tipo 1 y 2." },
+                { hook: "La verdadera razón por la que tus niveles de azúcar no bajan aunque no comas dulces.", psychology: "Alivio de la frustración por falta de resultados mediante explicación metabólica (resistencia/estrés/sueño).", format: "Gráfico dinámico en pizarra o iPad con el especialista.", ads: "CTA: 'Ajusta tu plan metabólico y tratamiento de diabetes con un experto.'" },
+                { hook: "Envíale esto a un familiar con diabetes para evitar pinchazos innecesarios.", psychology: "Altruismo familiar e innovación tecnológica (monitoreo continuo).", format: "Mostrando el parche de monitoreo continuo de glucosa puesto en el brazo.", ads: "Tráfico para instalación y control de Sensores de Glucosa." }
+            ],
+            "Endocrinología": [
+                { hook: "Si tienes cansancio extremo, caída de cabello y aumento de peso, escucha esto.", psychology: "Validación de síntomas vagos que la persona siente que 'imaginó'.", format: "Listado de síntomas en pantalla con voz en off comprensiva.", ads: "Campaña de evaluación de Tiroides / Síndrome Metabólico." },
+                { hook: "¿Realmente tu metabolismo se volvió lento o es la tiroides jugándote en contra?", psychology: "Búsqueda de una causa biológica tratable para la dificultad de bajar de peso.", format: "Explicación con modelo anatómico de la glándula tiroides.", ads: "CTA: 'Reserva tu Eco y Perfil Tiroideo.'" },
+                { hook: "3 cosas que debes saber antes de hacerte un perfil hormonal completo.", psychology: "Optimización de recursos y preparación del paciente para exámenes precisos.", format: "Reel informativo rápido con el médico en su consulta.", ads: "Tráfico a consulta endocrinológica de evaluación inicial." }
+            ],
+            "Enfermedades Respiratorias": [
+                { hook: "Cómo suena una tos por alergia versus una tos por infección bronquial.", psychology: "Aprendizaje auditivo para tomar decisiones rápidas en casa.", format: "Demostración de sonidos respiratorios / auscultación con estetoscopio.", ads: "Anuncio estacional (Invierno/Primavera). CTA: 'Evalúa tu tos persistente.'" },
+                { hook: "No confundas el uso del inhalador diario con el inhalador de rescate.", psychology: "Evitar crisis asmáticas por confusión de tratamiento.", format: "Sosteniendo ambos inhaladores (preventivo vs. rescate) y marcando las diferencias.", ads: "Tráfico a Consulta de Control de Asma/EPOC." },
+                { hook: "Te enseño a usar la cámara de inhalación en menos de un minuto.", psychology: "Utilidad técnica rápida para aumentar la efectividad del fármaco.", format: "Demo práctica en tiempo real con la aerocámara.", ads: "Lead Magnet para programa de salud respiratoria." }
+            ],
+            "Gastroenterología": [
+                { hook: "¿Te pasa también que te levantas plano y terminas el día sintiéndote como un globo?", psychology: "Identificación masiva con la distensión abdominal diaria.", format: "Médico hablando en tono cercano sobre SIBO, dispepsia y microbiota.", ads: "Meta Ads enfocado en Test de Aire Espirado (SIBO) / Consulta Digestiva." },
+                { hook: "Hay un detalle en tu digestión diaria que cambia completamente el diagnóstico de colitis.", psychology: "Revelación de patrones invisibles en el tránsito intestinal.", format: "Explicación con la Escala de Heces de Bristol en pantalla.", ads: "CTA: 'Diagnostica el origen de tu malestar intestinal.'" },
+                { hook: "Opinión impopular: eliminar el gluten sin un examen previo puede retrasar tu diagnóstico real.", psychology: "Contraste contra modas nutricionales sin respaldo médico.", format: "Argumentación científica clara sobre enfermedad celíaca y sensibilidad.", ads: "Posicionamiento como Gastroenterólogo basado en evidencia." }
+            ],
+            "Genética Clínica": [
+                { hook: "Descubrí algo en la historia familiar de este paciente que nadie le había advertido.", psychology: "Intriga médica y prevención hereditaria.", format: "Explicación frente a un árbol genealógico clínico en pantalla.", ads: "Citas para Consejo Genético y Paneles Hereditarios." },
+                { hook: "Hay algo que debes saber si en tu familia hay varios casos del mismo tipo de cáncer.", psychology: "Proactividad frente al miedo al cáncer hereditario (BRCA, Lynch, etc.).", format: "Explicación empática sobre el testeo genético preventivo.", ads: "Captación para Unidad de Cáncer Hereditario." },
+                { hook: "¿Qué tan preciso es realmente un panel genético preventivo?", psychology: "Claridad y expectativas realistas frente a la tecnología genética moderna.", format: "Sosteniendo un kit de muestra de saliva/sangre para ADN.", ads: "CTA: 'Consulta si eres candidato a un examen genético.'" }
+            ],
+            "Geriatría": [
+                { hook: "No asumas que la pérdida de memoria en un adulto mayor es 'normal por la edad'.", psychology: "Erradicación del edadismo médico; llamado a la detección temprana de demencias.", format: "Hablando directo a hijos/cuidadores con tono profesional y cálido.", ads: "Meta Ads enfocado en cuidadores (35-55 años). CTA: 'Reserva una evaluación geriátrica integral.'" },
+                { hook: "Tres cambios en el hogar para evitar la caída más peligrosa en adultos mayores.", psychology: "Prevención pragmática de fracturas de cadera.", format: "Demostración de riesgos en el baño, alfombras e iluminación.", ads: "Lead Magnet: descarga de 'Guía de Hogar Seguro para Adultos Mayores'." },
+                { hook: "Así cambió la autonomía de este abuelo tras ajustar adecuadamente sus medicamentos.", psychology: "Solución al problema de la polifarmacia; devolver la vitalidad.", format: "Narración de un caso real de desprescripción exitosa.", ads: "Cita para Consulta de Polifarmacia y Geriatría." }
+            ],
+            "Ginecología Oncológica": [
+                { hook: "Nunca te saltes tu PAP anual aunque te sientas 100% saludable.", psychology: "Concienciación de que el cáncer de cuello uterino es asintomático en fases iniciales.", format: "Tono reflexivo mostrando un espéculo o toma de muestra preventiva.", ads: "Campaña de Chequeo Ginecológico Preventivo." },
+                { hook: "La clave para detectar a tiempo lesiones por VPH antes de que se conviertan en cáncer.", psychology: "Empoderamiento femenino mediante tecnología preventiva (Tipificación VPH / Colposcopia).", format: "Explicación didáctica sobre cómo actúa el virus en las células.", ads: "Cita para Colposcopia y Test de VPH." },
+                { hook: "Guarda este video con las señales de alerta que toda mujer debe revisar en su cuerpo.", psychology: "Auto-cuidado y detección de síntomas ginecológicos no habituales.", format: "Infografía hablada con texto explicativo en pantalla.", ads: "Retargeting para evaluación onco-ginecológica." }
+            ],
+            "Ginecología Pediátrica": [
+                { hook: "Para las mamás que notan un desarrollo acelerado en sus hijas antes de los 8 años.", psychology: "Alivio de la preocupación por pubertad precoz.", format: "Especialista en box cálido explicando las etapas del desarrollo infantil.", ads: "Anuncio para madres jóvenes. CTA: 'Evalúa el desarrollo de tu hija con un experto.'" },
+                { hook: "Esto es lo que nadie te explica sobre la primera menstruación en niñas adolescentes.", psychology: "Preparación, educación y eliminación del tabú familiar.", format: "Tono pedagógico y cercano con esquemas sencillos.", ads: "Promoción de 'Primera Consulta Ginecológica Orientativa'." },
+                { hook: "¿Cuándo es el momento adecuado para llevar a tu hija a su primera consulta ginecológica?", psychology: "Orientación a los padres para prevenir temores en la niña.", format: "Video respondiendo a las preguntas más frecuentes de mamás.", ads: "Cita de valoración infanto-juvenil." }
+            ],
+            "Hematología": [
+                { hook: "Perdí meses tomando hierro por mi cuenta sin saber que mi anemia era por otra causa.", psychology: "Advertencia contra el peligro de enmascarar síntomas con suplementación ciega.", format: "Muestra de un examen de sangre (hemograma/ferritina) en pantalla.", ads: "Campaña de Diagnóstico de Anemia Crónica." },
+                { hook: "Atención con la aparición de moretones sin explicación o sangrados frecuentes.", psychology: "Alarma justa frente a alteraciones de la coagulación o plaquetas.", format: "Explicación visual sobre cómo investigar la cascada de coagulación.", ads: "Cita de Evaluación Hematológica urgente." },
+                { hook: "¿Por qué tus plaquetas salieron alteradas en el hemograma? Te lo explico fácil.", psychology: "Traducción de la jerga médica a un lenguaje tranquilizador.", format: "Lector de exámenes en mano desglosando los valores normales.", ads: "Tráfico a Telemedicina / Revisión de Exámenes Hematológicos." }
+            ],
+            "Imagenología": [
+                { hook: "Radiografía versus Escáner versus Resonancia: ¿cuál es la diferencia real?", psychology: "Educación técnica clara para disipar confusiones y miedos a la radiación.", format: "Comparativo en pantalla con tres imágenes del mismo órgano.", ads: "Posicionamiento del Centro de Diagnóstico por Imágenes." },
+                { hook: "Mira lo que ocurre dentro de una máquina de resonancia magnética en tiempo real.", psychology: "Superación del miedo a la claustrofobia mediante familiarización.", format: "Recorrido en video por la sala de resonancia mostrando la tecnología.", ads: "CTA: 'Reserva tu examen en nuestro centro con tecnología silenciosa.'" },
+                { hook: "Necesitas ver esto antes de realizarte tu primera mamografía o ecografía.", psychology: "Preparación y tranquilidad frente al dolor o incomodidad del procedimiento.", format: "Radióloga explicando el ecógrafo/mamógrafo de manera empática.", ads: "Agendamiento de Exámenes Preventivos." }
+            ],
+            "Infectología": [
+                { hook: "Los antibióticos no curan la gripe ni el resfrío. Alguien tenía que decirlo.", psychology: "Quiebre de la falsa expectativa de recibir medicamentos fuertes para virus.", format: "Tono directo y firme a cámara sosteniendo una caja de antibióticos.", ads: "Posicionamiento de la Consulta Infectológica basada en uso racional de fármacos." },
+                { hook: "Cuidado con suspender el tratamiento antes de tiempo solo porque te sientes mejor.", psychology: "Alerta sobre la resistencia bacteriana.", format: "Explicación animada de cómo sobreviven las bacterias resistentes.", ads: "Campaña educativa y agendamiento para infecciones recurrentes." },
+                { hook: "3 cosas que debes revisar antes de viajar a una zona con enfermedades tropicales.", psychology: "Prevención del viajero; evitar arruinar sus vacaciones por infecciones.", format: "Checklist dinámico de vacunas y profilaxis médica.", ads: "Cita para 'Consejo Médico al Viajero'." }
+            ],
+            "Inmunología": [
+                { hook: "¿Por qué tu sistema inmune decide atacar a tu propio cuerpo en una enfermedad autoinmune?", psychology: "Comprensión de la causa raíz de patologías complejas (Lupus, Artritis).", format: "Uso de metáforas visuales (ej. 'fuego amigo' dentro del cuerpo).", ads: "Tráfico a Evaluación Inmunológica Especializada." },
+                { hook: "El error de consumir 'potenciadores de defensas' sin entender cómo funciona la inmunidad.", psychology: "Cuestionamiento a suplementos mágicos del mercado comercial.", format: "Explicación de la diferencia entre un sistema 'fuerte' y un sistema 'equilibrado'.", ads: "Citas para estudio de alergias e inmunodeficiencias." },
+                { hook: "Pasó de enfermarse todos los meses a estabilizar su sistema inmune con este tratamiento.", psychology: "Esperanza para pacientes con infecciones respiratorias/alérgicas continuas.", format: "Narrativa de caso clínico enfocado en el cambio de estilo de vida e inmunoterapia.", ads: "Conversión directa a Pruebas Cutáneas / Cita Inmunológica." }
+            ],
+            "Kinesiología": [
+                { hook: "Haz este ejercicio la próxima vez que te duela la zona lumbar al levantarte.", psychology: "Alivio inmediato y acción práctica en el lugar.", format: "Kinesiólogo mostrando el estiramiento/movilización en una camilla.", ads: "Meta Ads con retargeting local. CTA: 'Evalúa tu columna con nuestros kinesiólogos.'" },
+                { hook: "Tres errores que cometes en el gimnasio que están arruinando tus rodillas.", psychology: "Corrección de técnica para deportistas/aficionados que temen lesionarse.", format: "Demostración Bien vs. Mal en máquina o sentadilla.", ads: "Captación para Kinesiología Deportiva y Reeducación Motora." },
+                { hook: "POV: Finalmente lograste doblar la rodilla a 90 grados después de semanas de rehabilitación.", psychology: "Emoción compartida, superación del dolor post-quirúrgico.", format: "Muestra en video del paciente sonriendo en camilla al alcanzar el rango.", ads: "Packs de Sesiones de Rehabilitación Post-operatoria." }
+            ],
+            "Laboratorio Clínico": [
+                { hook: "No te tomes la muestra de sangre sin cumplir este ayuno específico.", psychology: "Evitar repetición de pinchazos y garantizar resultados fidedignos.", format: "TM / Bioquímico mostrando los tubos de muestra e instrucciones de ayuno.", ads: "Tráfico a toma de muestras a domicilio / Reserva de turno." },
+                { hook: "Hay una razón por la que el tubo de sangre tiene un color de tapa diferente.", psychology: "Curiosidad científica por procesos cotidianos de salud.", format: "Muestra rápida de tubos (tapa roja, lila, azul) explicando los anticoagulantes.", ads: "Branding e instalación del laboratorio como centro de precisión." },
+                { hook: "¿Sabías que el estrés puede alterar el resultado de tus exámenes de laboratorio?", psychology: "Descubrimiento de variables fisiológicas imprevistas (cortisol, prolactina).", format: "Explicación a cámara en el área de procesamiento del laboratorio.", ads: "CTA: 'Realiza tus análisis clínicos con estándares de calidad.'" }
+            ],
+            "Mastología": [
+                { hook: "Así se realiza un autoexamen de mama de la forma correcta paso a paso.", psychology: "Empoderamiento preventivo y pérdida del miedo a revisarse.", format: "Demostración didáctica con modelo o simulación textil de la mama.", ads: "Campaña de Concienciación y Cita de Mastología." },
+                { hook: "Si notas una hendidura o cambio en la piel de la mama, no esperes a que duela.", psychology: "Alarma sobre signos visuales no palpables (el cáncer mamario no suele doler al inicio).", format: "Texto explicativo apuntando a zonas de retracción en esquemas.", ads: "Cita urgente de Evaluación Mamaria / Ecografía." },
+                { hook: "¿Encontrar un nódulo mamario es sinónimo de cáncer? Déjame explicarte qué es.", psychology: "Alivio del pánico inmediato ante la palpación de un quiste o fibroadenoma.", format: "Tono sumamente tranquilizador y científico desde la consulta.", ads: "Conversión a Cita de Mastología y Mamografía de Control." }
+            ],
+            "Medicina Familiar": [
+                { hook: "Esto es lo que nadie te dice sobre ver al mismo médico para toda tu familia.", psychology: "Continuidad del cuidado y visión holística transgeneracional.", format: "Médico de familia explicando cómo conoce los antecedentes de abuelos a nietos.", ads: "Adscripción a Planes de Salud Familiar / Citas Preventivas." },
+                { hook: "3 señales de que necesitas un enfoque integral de salud y no ver 5 especialistas por separado.", psychology: "Ahorro de tiempo, dinero y eliminación del diagnóstico fragmentado.", format: "Pizarra enumerando el caos de ver múltiples médicos vs. un Médico Familiar.", ads: "Cita de Cabecera / Médico de Familia." },
+                { hook: "¿Por qué la medicina familiar es la clave para prevenir enfermedades crónicas en casa?", psychology: "Hábitos compartidos y prevención comunitaria.", format: "Conversación cálida sobre alimentación, sueño y salud mental familiar.", ads: "Programa de Control de Salud Familiar Integral." }
+            ],
+            "Medicina Física": [
+                { hook: "Así mejoró la movilidad del brazo de este paciente tras sufrir un ACV.", psychology: "Esperanza frente a la discapacidad adquirida.", format: "Evolución de la terapia ocupacional/neurorehabilitación en video.", ads: "Evaluación Fisiátrica para Neurología / Traumatología." },
+                { hook: "Tratamiento convencional versus neurorehabilitación intensiva: mira los avances.", psychology: "Demostración de superioridad de un plan intensivo multidisciplinario.", format: "Comparación de técnicas y tecnología de rehabilitación.", ads: "Ingreso a Programas de Rehabilitación Intensiva." },
+                { hook: "Este video es para quienes sienten que no pueden volver a caminar como antes.", psychology: "Resonancia afectiva profunda para pacientes con dolor/secuelas crónicas.", format: "Tono empático del fisiatra explicando la plasticidad neuronal.", ads: "Cita para Valoración Fisiátrica y Manejo del Dolor." }
+            ],
+            "Medicina General": [
+                { hook: "No cometas este error cuando sientes fatiga constante: la mayoría asume estrés antes de revisar esto.", psychology: "Rompe la resignación a vivir cansado; sospecha metabólica o infecciosa.", format: "Médico a cámara mostrando órdenes de exámenes de sangre (tiroides, hierro, B12).", ads: "Direct Response: Cita para Medicina General Preventiva." },
+                { hook: "3 exámenes médicos básicos que todos deberíamos hacernos una vez al año.", psychology: "Simplicidad y control de la propia salud.", format: "Unboxing de órdenes médicas básicas explicadas en 30 segundos.", ads: "Pack de Chequeo General Preventivo (Consulta + Exámenes)." },
+                { hook: "¿Cuándo debes acudir a Médico General y cuándo pedir hora directo con un Especialista?", psychology: "Triage consciente para ahorrar dinero al paciente y orientarlo bien.", format: "Esquema mental en pantalla sobre derivaciones clínicas.", ads: "Telemedicina / Medicina General como puerta de entrada." }
+            ],
+            "Medicina Interna": [
+                { hook: "Hay algo que debes saber si tienes presión alta, diabetes y colesterol al mismo tiempo.", psychology: "Abordaje del síndrome metabólico unificado (no tres enfermedades aisladas).", format: "Explicación de cómo interactúan las tres condiciones en las arterias.", ads: "Captación de pacientes adultos para Control Integral Multiorgánico." },
+                { hook: "El caso de este paciente parecía una simple gripe, pero al revisar el laboratorio descubrimos esto.", psychology: "Intriga diagnóstica y demostración de agudeza clínica.", format: "Narración en primera persona del internista en su escritorio.", ads: "Posicionamiento como Médico Internista para Diagnósticos Complejos." },
+                { hook: "Tratar la hipertensión solo con pastillas sin cambiar esto no solucionará el problema.", psychology: "Corresponsabilidad del paciente en su tratamiento crónico.", format: "Discurso motivacional y científico sobre el endotelio y estilo de vida.", ads: "Citas para Control Interno de Hipertensión y Salud Cardiovascular." }
+            ],
+            "Medicina Intensiva": [
+                { hook: "Esto es lo que realmente ocurre dentro de una Unidad de Cuidados Intensivos.", psychology: "Humanización de una unidad vista con terror por la población.", format: "Tour respetuoso por la UCI (sin pacientes), mostrando ventiladores y bombas de infusión.", ads: "Branding institucional del centro médico/hospitalario." },
+                { hook: "Estaba a punto de colapsar, pero tras 48 horas en UCI ocurrió lo inesperado.", psychology: "Resiliencia humana y triunfo del soporte vital avanzado.", format: "Narración del intensivista rememorando la recuperación de un paciente grave.", ads: "Autoridad médica del equipo de emergencias e intensivo." },
+                { hook: "¿Cómo monitorizamos segundo a segundo la vida de un paciente crítico?", psychology: "Percepción de máxima seguridad médica y tecnología de punta.", format: "Muestra de la consola central de monitoreo con explicación de alarmas.", ads: "Posicionamiento de la infraestructura crítica de la clínica." }
+            ],
+            "Medicina Legal": [
+                { hook: "Lo que un peritaje médico-legal puede revelar cuando la causa de muerte no es clara.", psychology: "Fascinación por la ciencia forense y la verdad científica.", format: "Médico legista hablando sobre técnicas de autopsia e histopatología forense.", ads: "Servicios de Peritaje Médico Privado / Asesoría Legal-Médica." },
+                { hook: "Esto no salió para nada como esperaba en la constatación de lesiones.", psychology: "Importancia de la precisión técnica en informes con impacto jurídico.", format: "Explicación sobre la correcta documentación de traumatismos para juicios.", ads: "Captación para Peritajes Médicos Judiciales y Particulares." },
+                { hook: "¿Cómo determinamos la data exacta de una lesión en una investigación judicial?", psychology: "Rigor técnico y metodología pericial.", format: "Muestra de esquemas de evolución cromática de equimosis/moretones.", ads: "Posicionamiento de Autoridad en Medicina Forense." }
+            ],
+            "Medicina Materno Fetal": [
+                { hook: "Antes de las 20 semanas de embarazo, asegúrate de realizar este ultrasonido genético.", psychology: "Prevención y detección temprana de anomalías del desarrollo.", format: "Muestra de ecografía 3D/4D de alta resolución con el especialista.", ads: "Reserve de Ecografía Anatómica / Doppler Fetal." },
+                { hook: "Mira lo que podemos ver en el corazón de un bebé antes de que nazca.", psychology: "Asombro emocional ante la tecnología de ecocardiografía fetal.", format: "Video del doppler color capturando las cámaras cardiacas del feto.", ads: "Citas para Unidad de Alto Riesgo Obstétrico y Ecografía Fetal." },
+                { hook: "Guarda esta guía si tu embarazo fue clasificado como de alto riesgo.", psychology: "Contención y hoja de ruta para futuras mamás asustadas.", format: "Puntos clave explicados de forma serena y tranquilizadora.", ads: "Captación de pacientes para Seguimiento Materno Fetal." }
+            ],
+            "Medicina Nuclear": [
+                { hook: "¿Realmente te vuelves radiactivo cuando te hacen un Pet-CT o un cintigrama?", psychology: "Derribar el mito del peligro por radiación controlada con fines diagnósticos.", format: "Explicación simpática usando detectores o maquetas de radionúclidos.", ads: "Generación de confianza para exámenes de PET-CT Oncológico/Cardiaco." },
+                { hook: "Te enseño cómo funciona el contraste radiactivo para detectar células tumorales.", psychology: "Comprensión de la precisión molecular de la medicina moderna.", format: "Animación o esquemas de cómo la glucosa trazadora ilumina lesiones.", ads: "Agendamiento de Cintigramas y PET-CT." },
+                { hook: "Encontré algo en este estudio de medicina nuclear que salvó la tiroides del paciente.", psychology: "Detección precoz mediante gammagrafía tiroidea.", format: "Análisis visual de una gammagrafía en pantalla.", ads: "Tráfico a Estudios de Tiroides y Terapia con Yodo Radiactivo." }
+            ],
+            "Medicina Paliativa": [
+                { hook: "Medicina paliativa no significa 'darse por vencido', significa esto.", psychology: "Reencuadre conceptual: calidad de vida, dignidad y alivio del sufrimiento.", format: "Tono empático, sentado en la consulta o sala de estar clínica, hablando con calma.", ads: "Posicionamiento de equipo multidisciplinario y contención familiar." },
+                { hook: "El error más grande que cometen las familias frente a un dolor crónico terminal.", psychology: "Educación sobre el manejo del dolor y desmitificación de la morfina.", format: "Gráfico en pantalla sobre la escala analgésica de la OMS.", ads: "CTA: 'Consulta por manejo avanzado del dolor oncológico y no oncológico.'" },
+                { hook: "Así es como ayudamos a un paciente a recuperar sus días buenos.", psychology: "Esperanza y enfoque en la calidad de tiempo restante.", format: "Narrativa emotiva de un caso clínico sin romper confidencialidad.", ads: "Tráfico a Unidad Especializada de Cuidados Paliativos." }
+            ],
+            "Medicina Reproductiva": [
+                { hook: "Congelar tus óvulos no garantiza un embarazo a los 40, pero esto es lo que sí hace.", psychology: "Aclarar expectativas reales y educar sobre la reserva ovárica.", format: "Gráfico explicativo de reserva ovárica por edad con el especialista.", ads: "Campaña de Preservación de Fertilidad. CTA: 'Evalúa tu reserva ovárica hoy.'" },
+                { hook: "Tres señales silenciosas de que tú o tu pareja podrían tener problemas de fertilidad.", psychology: "Detección temprana, fomento a la consulta en pareja y prevención de culpa.", format: "Pareja de factores comunes (femeninos y masculinos) en pantalla.", ads: "Cita de Evaluación Integral de Fertilidad." },
+                { hook: "Así de rápido avanza la tecnología in vitro en nuestro laboratorio.", psychology: "Autoridad tecnológica y transmisión de esperanza de éxito.", format: "B-roll médico mostrando el microscopio ICSI en tiempo real.", ads: "Generación de prospectos para Tratamientos FIV de Alta Complejidad." }
+            ],
+            "Medicina de Urgencia": [
+                { hook: "3 dolores de estómago por los que SÍ debes correr a Urgencias de inmediato.", psychology: "Reducción de la incertidumbre y triage seguro para el paciente.", format: "Médico de urgencias con uniforme quirúrgico en tono asertivo.", ads: "Branding de Servicio de Urgencia 24/7 y tiempos de espera reducidos." },
+                { hook: "La diferencia exacta entre un ataque de pánico y un infarto al corazón.", psychology: "Alivio del miedo extremo educando sobre síntomas cardiovasculares vs. ansiosos.", format: "Cuadro comparativo rápido hablado a cámara.", ads: "Posicionamiento de Unidad de Rescate y Triage Avanzado." },
+                { hook: "Así decidimos a quién atender primero en la sala de Urgencias (No es por orden de llegada).", psychology: "Educación cívica médica y transparencia sobre el sistema de Categorización (ESI).", format: "Explicación dinámica con gráficos de colores (Rojo, Naranja, Amarillo, etc.).", ads: "Campaña de concientización y uso responsable de la Urgencia Escolar/Adulta." }
+            ],
+            "Medicina del Deporte": [
+                { hook: "El error de tomar suplementos de proteínas sin conocer tu tasa de filtración renal.", psychology: "Prevención frente a la automedicación deportiva y modas de gimnasio.", format: "Médico deportivo mostrando un tarro de proteína y un examen de laboratorio.", ads: "Cita para Planificación Médica Deportiva y Suplementación." },
+                { hook: "Por qué reposar absolutamente en la cama es lo peor para tu lesión muscular.", psychology: "Cambio de paradigma hacia la rehabilitación activa y carga mecánica.", format: "Demostración de movimiento suave en fase de lesión aguda.", ads: "Captación para Retorno al Deporte y Fisioterapia." },
+                { hook: "Así preparamos el corazón de un maratonista antes de su primera carrera 42K.", psychology: "Aspiracional, autoridad en alto rendimiento y prevención de muerte súbita.", format: "Paciente en trotadora con máscara de consumo máximo de oxígeno (VO2 máx).", ads: "Venta de Packs de Evaluación Deportiva Pre-competitiva." }
+            ],
+            "Microbiología": [
+                { hook: "Lo que sucede en la placa de Petri cuando una superbacteria resiste tu antibiótico.", psychology: "Asombro visual y alerta sobre la crisis mundial de resistencia antimicrobiana.", format: "Time-lapse en laboratorio mostrando un antibiograma sin halo de inhibición.", ads: "Posicionamiento del laboratorio en Alta Complejidad e Infecciones Difíciles." },
+                { hook: "¿Por qué el cultivo de orina tarda 48 horas y no te lo entregan de inmediato?", psychology: "Desmitificación de los tiempos de laboratorio para bajar la ansiedad del paciente.", format: "Explicación mostrando la incubadora y el crecimiento bacteriano.", ads: "Campaña de Exámenes Microbiológicos Certificados." },
+                { hook: "Esta es la verdadera diferencia entre un virus y una bacteria microscópicamente.", psychology: "Educación de base para evitar la presión por recetas de antibióticos innecesarias.", format: "Esquemas visuales dinámicos de ambos microorganismos.", ads: "Branding Institucional. CTA: 'Confía tus exámenes a expertos.'" }
+            ],
+            "Nefrología": [
+                { hook: "Si tu orina tiene espuma constante, no asumas que es solo por la presión del agua.", psychology: "Alerta sobre proteinuria y daño renal silente.", format: "Médico en escritorio con expresión seria advirtiendo sobre la microalbuminuria.", ads: "Campaña de Chequeo Renal Preventivo. CTA: 'Protege tus riñones hoy.'" },
+                { hook: "La hipertensión arterial está destruyendo tus riñones y ni siquiera lo sientes.", psychology: "Concienciación sobre el vínculo directo entre presión alta y enfermedad renal crónica.", format: "Gráfico ilustrando el daño en los glomérulos por la presión.", ads: "Tráfico a Consulta Nefrológica para Control de Hipertensión Refractaria." },
+                { hook: "Tres hábitos diarios que podrías estar haciendo que agotan tu función renal.", psychology: "Modificación de estilo de vida y prevención de diálisis.", format: "Lista rápida que incluye abuso de ibuprofeno y falta de hidratación.", ads: "Lead generation: 'Agenda tu Evaluación de Salud Renal Integral.'" }
+            ],
+            "Neonatología": [
+                { hook: "No entres en pánico si la piel de tu recién nacido se pone ligeramente amarilla.", psychology: "Tranquilidad maternal frente a la ictericia fisiológica vs. patológica.", format: "Neonatólogo explicando con tono empático en la sala cuna.", ads: "Posicionamiento de la Unidad de Cuidados Intensivos Neonatales (UCIN)." },
+                { hook: "Lo que realmente significa cuando un bebé nace prematuro a las 32 semanas.", psychology: "Desmitificación, esperanza y autoridad tecnológica en el cuidado del prematuro.", format: "Imágenes de apoyo (B-roll) de una incubadora moderna y cuidados cariñosos.", ads: "Campaña de Confianza para Maternidad y Parto Seguro." },
+                { hook: "¿Cómo diferenciar un llanto normal de un llanto que requiere evaluación pediátrica urgente?", psychology: "Reducción de la angustia de padres primerizos dándoles herramientas de decisión.", format: "Explicación de señales de alarma (tiraje costal, aleteo nasal).", ads: "Tráfico a Urgencias Pediátricas y Controles de Recién Nacido." }
+            ],
+            "Neurocirugía": [
+                { hook: "No todas las hernias de columna requieren cirugía. Esta es la única razón para operar.", psychology: "Confianza ética: el neurocirujano no opera por defecto, opera por necesidad (déficit neurológico).", format: "Explicación con modelo de columna vertebral en mano.", ads: "Tráfico a Segunda Opinión Neuroquirúrgica. CTA: 'Evalúa tu hernia.'" },
+                { hook: "Así es como removemos un tumor cerebral sin dañar el área del habla del paciente.", psychology: "Fascinación tecnológica y extrema seguridad en cirugías de alta complejidad (craneotomía vigil).", format: "Explicación de mapeo cerebral intraoperatorio con animaciones.", ads: "Posicionamiento Institucional del Equipo de Neurocirugía Avanzada." },
+                { hook: "El síntoma clave para diferenciar un dolor de cabeza tensional de un aneurisma cerebral.", psychology: "Prevención de muerte por emergencia vascular (cefalea en trueno).", format: "Tono de advertencia directa a cámara.", ads: "Campaña de Evaluación Neurológica y AngioTAC preventivo." }
+            ],
+            "Neurología": [
+                { hook: "Si experimentas migrañas que no ceden con analgésicos, este video es para ti.", psychology: "Identificación de dolor crónico mal tratado y esperanza en nuevas terapias profilácticas.", format: "Neurólogo enumerando terapias (botox, anticuerpos monoclonales).", ads: "Citas para Clínica de Cefaleas y Manejo de Migraña." },
+                { hook: "Guarda esta regla rápida (F.A.S.T.) que podría salvarle la vida a un familiar hoy.", psychology: "Empoderamiento ciudadano ante el Ataque Cerebrovascular (ACV) y urgencia vital.", format: "Demostración visual de parálisis facial, debilidad de brazo y habla alterada.", ads: "Posicionamiento de Urgencia Neurológica Integral." },
+                { hook: "Los primeros síntomas de Parkinson no siempre comienzan con temblores en las manos.", psychology: "Detección precoz educando sobre síntomas no motores (pérdida de olfato, alteraciones del sueño).", format: "Explicación detallada en la consulta.", ads: "Captación para Evaluación de Trastornos del Movimiento." }
+            ],
+            "Neurorradiología": [
+                { hook: "Mira la precisión con la que un escáner detecta un microinfarto cerebral.", psychology: "Autoridad diagnóstica y confianza en la imagenología avanzada.", format: "Comparación visual de un cerebro sano vs. uno con lesión isquémica.", ads: "Tráfico a Centro de Resonancia Magnética y Diagnóstico Neurológico." },
+                { hook: "¿Qué significa realmente cuando el informe dice 'lesiones de sustancia blanca'?", psychology: "Traducción clínica para reducir el miedo del paciente que lee su propio examen en Google.", format: "Radiólogo explicando con calma frente al monitor.", ads: "Servicio de Informe y Segunda Opinión Neurorradiológica." },
+                { hook: "Así visualizamos un aneurisma antes de que cause cualquier síntoma.", psychology: "Prevención tecnológica impactante mediante angiografía no invasiva.", format: "Rotación 3D de los vasos sanguíneos del cerebro en pantalla.", ads: "Campaña preventiva: 'Evalúa tus riesgos cerebrovasculares.'" }
+            ],
+            "Nutrición Clínica": [
+                { hook: "El ayuno intermitente no es para todos: aquí te explico cuándo médicamente hace daño.", psychology: "Contraste científico frente a las dietas virales; cuidado del metabolismo.", format: "Nutricionista clínico en box explicando contraindicaciones.", ads: "Agenda tu Evaluación Nutricional Personalizada y Basada en Evidencia." },
+                { hook: "Perder peso rápido sin medir tu masa muscular es el camino directo al efecto rebote.", psychology: "Educación sobre la composición corporal (sarcopenia) vs. la balanza tradicional.", format: "Demostración de un examen de bioimpedancia o plicometría.", ads: "Campaña de Composición Corporal y Planes de Alimentación Clínicos." },
+                { hook: "Por qué la dieta de tu vecino que tiene diabetes no sirve para tu resistencia a la insulina.", psychology: "Eliminación de la dieta genérica; refuerzo de la biotipología y tratamiento individual.", format: "Explicación con gráficos de curvas de glucosa e insulina.", ads: "Generación de prospectos para Nutrición Metabólica." }
+            ],
+            "Nutriología": [
+                { hook: "Los medicamentos para bajar de peso no son mágicos si no corriges este pilar metabólico.", psychology: "Posicionamiento ético frente al uso de fármacos de moda (Ozempic/Liraglutida) sin cambios de hábito.", format: "Nutriólogo advirtiendo con base científica.", ads: "Programa Integral de Control de Peso y Obesidad." },
+                { hook: "Tres señales en tu cuello y axilas de que tu cuerpo está resistiendo la insulina.", psychology: "Reconocimiento visual (Acantosis nigricans) para prevenir la progresión a Diabetes Tipo 2.", format: "Imágenes clínicas sutiles de la piel como señal de alarma metabólica.", ads: "CTA: 'Evalúa tu Metabolismo con un Nutriólogo Médico.'" },
+                { hook: "Por qué el estrés crónico te hace acumular grasa abdominal sin importar lo que comas.", psychology: "Validación de la frustración del paciente al explicar el rol del cortisol en el peso.", format: "Explicación dinámica sobre el eje hormonal del estrés.", ads: "Tráfico a Consulta Médica Nutriológica y Manejo del Estrés." }
+            ],
+            "Obstetricia": [
+                { hook: "No ignores un dolor de cabeza fuerte y visión borrosa en tu tercer trimestre de embarazo.", psychology: "Urgencia extrema y prevención de emergencias obstétricas (Preeclampsia).", format: "Obstetra hablando directo a cámara con tono firme pero contenedor.", ads: "Campaña de Control Prenatal de Alto Riesgo y Maternidad." },
+                { hook: "Cesárea versus Parto Normal: la verdad médica sin presiones ni mitos sociales.", psychology: "Toma de decisiones informada, empoderamiento de la mujer y respeto a su proceso.", format: "Cuadro comparativo neutral destacando indicaciones médicas precisas.", ads: "Posicionamiento del Equipo de Obstetricia y Parto Respetado." },
+                { hook: "La diabetes gestacional no es tu culpa por comer dulces. Esta es la verdadera razón.", psychology: "Eliminación de la culpa materna por el diagnóstico; explicación placentaria/hormonal.", format: "Tono empático en el consultorio obstétrico.", ads: "Agendamiento para Control de Embarazo y Curva de Tolerancia." }
+            ],
+            "Odontología": [
+                { hook: "Tus encías no deberían sangrar al lavarte los dientes, aunque te cepilles fuerte.", psychology: "Alerta sobre la normalización de la inflamación crónica (Gingivitis/Periodontitis).", format: "Dentista mostrando un modelo dental y la correcta técnica de cepillado.", ads: "Campaña de Limpieza Profunda y Evaluación Periodontal." },
+                { hook: "El error de ponerte carillas dentales sin antes resolver tu problema de bruxismo.", psychology: "Prevención de fracasos estéticos costosos mediante un diagnóstico funcional previo.", format: "Muestra de carillas fracturadas vs. tratamiento integral con placa de relajación.", ads: "Lead Generation para Rehabilitación Oral y Estética Dental Segura." },
+                { hook: "Así reparamos una caries profunda sin dolor y sin tener que hacer tratamiento conducto.", psychology: "Alivio del miedo al dolor dental y promoción de la odontología mínimamente invasiva.", format: "Demostración de resinas biomiméticas en tipodonto.", ads: "Tráfico a Consulta Odontológica General Preventiva." }
+            ],
+            "Oftalmología": [
+                { hook: "Si de pronto empiezas a ver 'moscas volantes' o destellos de luz, ve a urgencias hoy.", psychology: "Prevención de ceguera por emergencia oftalmológica (Desprendimiento de retina).", format: "Oftalmólogo usando un modelo del globo ocular para explicar el síntoma.", ads: "Posicionamiento de Urgencia Oftalmológica. CTA: 'Consulta ahora.'" },
+                { hook: "El Glaucoma te roba la visión sin que te des cuenta. Así es como lo detenemos a tiempo.", psychology: "Concientización sobre la patología silenciosa y fomento del chequeo preventivo.", format: "Simulación en pantalla de cómo se pierde el campo visual periférico lentamente.", ads: "Campaña de Chequeo de Presión Intraocular y Fondo de Ojo." },
+                { hook: "Por qué frotarte los ojos constantemente está deformando tus córneas a largo plazo.", psychology: "Corrección de un mal hábito cotidiano que deriva en Queratocono.", format: "Explicación de la estructura corneal y el daño mecánico.", ads: "Tráfico a Evaluación de Cirugía Refractiva y Córnea." }
+            ],
+            "Oncología": [
+                { hook: "El mayor mito sobre la quimioterapia moderna que aterroriza a los pacientes sin razón.", psychology: "Reducción del terror al tratamiento mediante información sobre terapias dirigidas y antieméticos actuales.", format: "Oncólogo hablando con enorme empatía y serenidad.", ads: "Posicionamiento de Centro Oncológico Integral y Contención." },
+                { hook: "Tener los marcadores tumorales altos en sangre no siempre significa que tienes cáncer.", psychology: "Freno al pánico por el autodiagnóstico en Google de exámenes de laboratorio.", format: "Desglose de otras causas inflamatorias benignas.", ads: "Cita para Consulta Oncológica de Segunda Opinión." },
+                { hook: "Así es como las terapias biológicas le están enseñando a tu cuerpo a atacar el tumor.", psychology: "Esperanza fundamentada en la ciencia de frontera (Inmunoterapia oncológica).", format: "Animación simple del sistema inmune reconociendo la célula tumoral.", ads: "Generación de prospectos para Unidad de Oncología Avanzada." }
+            ],
+            "Ortodoncia": [
+                { hook: "Alineadores invisibles versus Brackets tradicionales: lo que las marcas no te cuentan.", psychology: "Asesoría ética e imparcial frente al bombardeo comercial estético.", format: "Comparación real de fuerzas biomecánicas en ambos sistemas.", ads: "Campaña de Evaluación Ortodóntica Transparente. CTA: 'Descubre tu plan ideal.'" },
+                { hook: "Por qué tus dientes se volvieron a enchuecar años después de usar frenillos.", psychology: "Identificación de la frustración por la recidiva y concientización sobre la retención.", format: "Muestra de los famosos 'retenedores' que el paciente olvidó usar.", ads: "Tráfico para Retratamiento Ortodóntico y Alineación Rápida." },
+                { hook: "El dolor de los brackets no tiene que ser insoportable. Así mitigamos la molestia.", psychology: "Superación de la barrera de entrada al tratamiento (el miedo al dolor crónico).", format: "Explicación de arcos termoactivos de última generación.", ads: "Lead generation para Inicio de Tratamiento de Ortodoncia." }
+            ],
+            "Otorrinolaringología": [
+                { hook: "Si el mundo te da vueltas al levantarte de la cama, tienes un problema con estos cristales.", psychology: "Explicación fascinante y mecánica para un vértigo paralizante (VPPB).", format: "Demostración de la maniobra de Epley y el oído interno.", ads: "Citas para Unidad de Vértigo y Equilibrio." },
+                { hook: "Ese ronquido fuerte podría estar deteniendo tu respiración mientras duermes.", psychology: "Alarma justificada frente a la Apnea Obstructiva del Sueño y riesgo cardiovascular.", format: "Grabación de audio de apnea y gráfico de oxigenación cayendo.", ads: "Campaña de Evaluación de Ronquidos y Trastornos del Sueño." },
+                { hook: "Usar hisopos (cotonitos) es la peor manera de limpiar tus oídos. Así se hace realmente.", psychology: "Corrección masiva de un error cotidiano peligroso (impactación de cerumen).", format: "Visualización de anatomía del conducto auditivo.", ads: "Tráfico a Consulta Otorrina para Lavado de Oídos." }
+            ],
+            "Pediatría": [
+                { hook: "La fiebre no es el enemigo de tu hijo, es su sistema de defensa. Cuándo debes preocuparte.", psychology: "Calma a los padres desmitificando la fiebre y enseñando banderas rojas reales.", format: "Pediatra sosteniendo termómetro y dando pautas claras de consulta.", ads: "Campaña de Control de Niño Sano y Urgencia Pediátrica Menor." },
+                { hook: "Comparar a tu hijo con la tabla de percentiles de internet te está causando estrés innecesario.", psychology: "Validación de la individualidad del desarrollo infantil y reducción de la culpa materna.", format: "Explicación de las curvas de crecimiento desde la historia clínica, no solo el número.", ads: "Cita para Evaluación Integral del Desarrollo Pediátrico." },
+                { hook: "Tres señales de que esa 'tos de perro' en la madrugada requiere atención médica inmediata.", psychology: "Prevención frente a laringitis obstructiva y cuadros respiratorios agudos.", format: "Demostración auditiva del estridor inspiratorio.", ads: "Posicionamiento de la Consulta Pediátrica Respiratoria." }
+            ],
+            "Psicología Clínica": [
+                { hook: "La diferencia entre estar estresado y vivir con un Trastorno de Ansiedad Generalizada.", psychology: "Validación del sufrimiento emocional y fomento del diagnóstico clínico serio.", format: "Psicólogo en consulta hablando de síntomas físicos y rumiación.", ads: "Tráfico a Psicoterapia Cognitivo Conductual y Evaluación." },
+                { hook: "Por qué intentar 'no pensar' en tu ataque de pánico hace que te dé más fuerte.", psychology: "Educación sobre la paradoja de la ansiedad para ofrecer técnicas de anclaje efectivas.", format: "Explicación didáctica sobre el sistema nervioso simpático.", ads: "Citas para Manejo de Crisis de Pánico y Terapia de Ansiedad." },
+                { hook: "Ir a terapia no significa que estés roto, significa que estás listo para romper el ciclo.", psychology: "Desestigmatización de la salud mental y empoderamiento del paciente.", format: "Tono cálido, reflexivo y altamente empático a cámara.", ads: "Branding de Centro Psicológico y Promoción de Bienestar." }
+            ],
+            "Psiquiatría": [
+                { hook: "Tomar antidepresivos no te cambiará la personalidad. Esto es lo que realmente hacen en tu cerebro.", psychology: "Eliminación del profundo estigma y miedo a los psicofármacos.", format: "Animación simple de neurotransmisores (serotonina) en la sinapsis.", ads: "Citas de Evaluación Psiquiátrica sin prejuicios." },
+                { hook: "Tres síntomas de TDAH en adultos que llevas años confundiendo con simple 'flojera'.", psychology: "Identificación de neurodivergencias subdiagnosticadas y alivio de la culpa crónica.", format: "Lista rápida sobre la disfunción ejecutiva y procrastinación.", ads: "Lead generation para Evaluación de TDAH Adulto." },
+                { hook: "Por qué tomar pastillas para dormir de venta libre está empeorando tu insomnio crónico.", psychology: "Alerta sobre la automedicación y alteración de la arquitectura del sueño.", format: "Médico psiquiatra explicando las fases REM y el descanso profundo.", ads: "Campaña de Trastornos del Sueño y Psiquiatría Clínica." }
+            ],
+            "Radioterapia": [
+                { hook: "La radioterapia de hoy no es como la de antes: mira la precisión milimétrica de esta máquina.", psychology: "Destrucción de miedos históricos a quemaduras severas; autoridad tecnológica.", format: "Video en cámara rápida del acelerador lineal rotando alrededor del paciente.", ads: "Posicionamiento Institucional del Centro de Radioterapia Oncológica." },
+                { hook: "Cómo funciona la radiocirugía para eliminar tumores cerebrales sin usar bisturí.", psychology: "Fascinación científica por los tratamientos no invasivos y altamente efectivos.", format: "Explicación gráfica de la convergencia de haces de radiación.", ads: "Tráfico a Segunda Opinión en Radiocirugía y Oncología." },
+                { hook: "Tres mitos sobre los efectos secundarios de la radiación que debes dejar de creer.", psychology: "Contención emocional y expectativas reales de tratamiento.", format: "Oncólogo radioterapeuta desmintiendo punto por punto.", ads: "Cita para Planificación y Simulación de Radioterapia." }
+            ],
+            "Reumatología": [
+                { hook: "Si te duelen las articulaciones al despertar y dura más de una hora, escucha esto.", psychology: "Alerta temprana de Artritis Reumatoide frente a un dolor que suele normalizarse.", format: "Médico demostrando rigidez matutina en manos.", ads: "Meta Ads a público adulto. CTA: 'Evalúa tus dolores articulares.'" },
+                { hook: "El frío no enferma tus huesos, pero esta es la verdadera razón por la que te duelen más.", psychology: "Rompe mitos populares y ofrece una explicación científica clara (presión barométrica).", format: "Reel dinámico desmintiendo el mito con gráficos.", ads: "Retargeting para control de artrosis y reumatismos crónicos." },
+                { hook: "Opinión impopular: No tienes que aprender a vivir con dolor crónico si hacemos esto.", psychology: "Empatía y validación del sufrimiento del paciente, abriendo la puerta a terapias biológicas.", format: "Hablando directo a cámara en tono resolutivo y esperanzador.", ads: "Generación de leads para terapias biológicas y manejo avanzado." }
+            ],
+            "Traumatología": [
+                { hook: "Nunca ignores un esguince de tobillo que sigue doliendo después de un mes.", psychology: "Urgencia ante lesiones mal curadas que derivan en inestabilidad crónica.", format: "Mostrando modelo anatómico del tobillo y tensión de ligamentos.", ads: "Citas de Traumatología Deportiva y Tobillo." },
+                { hook: "Cirugía de meniscos: ¿Cuándo es realmente necesaria y cuándo puedes evitarla?", psychology: "Toma de decisiones informada, alivio del miedo al quirófano innecesario.", format: "Comparación visual de resonancias magnéticas en pantalla.", ads: "CTA: 'Agenda tu evaluación de rodilla con nuestro equipo.'" },
+                { hook: "Así reparamos una fractura compleja de clavícula para que vuelvas al deporte.", psychology: "Fascinación por la precisión quirúrgica (osteosíntesis) y foco en el retorno a la funcionalidad.", format: "Animación 3D quirúrgica intercalada con radiografías reales.", ads: "Posicionamiento en cirugías traumatológicas de urgencia." }
+            ],
+            "Urología": [
+                { hook: "El sangrado en la orina nunca es normal, incluso si no te duele absolutamente nada.", psychology: "Alarma crítica ante patología tumoral (cáncer de vejiga/riñón) que los pacientes ignoran por falta de dolor.", format: "Médico en box con tono de advertencia seria y directa.", ads: "Campaña de Urgencia Urológica. CTA: 'Agenda un chequeo urológico urgente.'" },
+                { hook: "Tres mitos sobre el examen de próstata que debes dejar de creer si tienes más de 45.", psychology: "Reducción del tabú masculino y fomento activo de la prevención en salud reproductiva.", format: "Lista rápida y desmitificadora con esquema anatómico.", ads: "Campaña preventiva de cáncer de próstata (Antígeno y Ecotomografía)." },
+                { hook: "Esta es la verdadera razón detrás de esos insoportables cólicos renales a medianoche.", psychology: "Identificación con un dolor agudo conocido y prevención de litiasis futura.", format: "Mostrando distintos tipos de cálculos renales (piedras) en frascos clínicos.", ads: "Captación para tratamiento endourológico y litotricia." }
+            ]
+        };
+
+        function generateIdeas(specialty) {
+            return hooksDatabase[specialty] || hooksDatabase["Medicina General"];
+        }
+
+        const searchInput = document.getElementById('specialty-search');
+        const autocomplete = document.getElementById('autocomplete-results');
+        const resultContainer = document.getElementById('strategy-result-container');
+        const displaySpecialty = document.getElementById('display-specialty');
+        const strategyCard = document.getElementById('strategy-card');
+        const btnRefresh = document.getElementById('btn-refresh-idea');
+        
+        let currentBank = [];
+        let currentIndex = 0;
+        let refreshClicks = 0; 
+
+        const norm = (str) => str.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+
+        searchInput.addEventListener('input', function() {
+            const query = norm(this.value);
+            autocomplete.innerHTML = '';
+            
+            if (query.length < 2) {
+                hideAuto(); return;
+            }
+
+            const matches = specialtiesList.filter(s => norm(s).includes(query)).slice(0, 7);
+
+            if (matches.length > 0) {
+                matches.forEach(match => {
+                    const li = document.createElement('li');
+                    li.className = 'px-6 py-3 text-lg hover:bg-blue-50 cursor-pointer border-b border-gray-50 text-brand-black font-semibold flex items-center gap-3 transition-colors';
+                    li.innerHTML = `<i class="ph-bold ph-arrow-right text-brand-accent"></i> ${match}`;
+                    li.onclick = () => {
+                        searchInput.value = match;
+                        hideAuto();
+                        loadStrategy(match);
+                    };
+                    autocomplete.appendChild(li);
+                });
+                showAuto();
+            } else {
+                hideAuto();
+            }
+        });
+
+        function showAuto() {
+            autocomplete.classList.remove('hidden');
+            setTimeout(() => autocomplete.classList.remove('opacity-0'), 10);
+        }
+        function hideAuto() {
+            autocomplete.classList.add('opacity-0');
+            setTimeout(() => autocomplete.classList.add('hidden'), 200);
+        }
+
+        document.addEventListener('click', (e) => {
+            if (!searchInput.contains(e.target) && !autocomplete.contains(e.target)) hideAuto();
+        });
+
+        function loadStrategy(specialty) {
+            refreshClicks = 0; 
+            currentBank = generateIdeas(specialty).sort(() => 0.5 - Math.random());
+            currentIndex = 0;
+            
+            displaySpecialty.textContent = specialty;
+            renderCard();
+            
+            resultContainer.classList.remove('hidden');
+            resultContainer.classList.add('fade-in-up');
+            searchInput.blur();
+            
+            setTimeout(() => {
+                resultContainer.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }, 100);
+        }
+
+        function renderCard() {
+            const idea = currentBank[currentIndex];
+            strategyCard.innerHTML = `
+                <div class="flex flex-col sm:flex-row items-start gap-4">
+                    <div class="flex-shrink-0 w-12 h-12 bg-white rounded-xl shadow-sm border border-gray-100 flex items-center justify-center text-brand-blue">
+                        <i class="ph-fill ph-lightbulb text-2xl"></i>
+                    </div>
+                    <div>
+                        <h4 class="text-xs font-bold text-gray-400 uppercase tracking-wider mb-1">1. Gancho Inicial</h4>
+                        <p class="text-brand-black font-bold text-lg leading-snug">"${idea.hook}"</p>
+                    </div>
+                </div>
+                <div class="flex flex-col sm:flex-row items-start gap-4">
+                    <div class="flex-shrink-0 w-12 h-12 bg-white rounded-xl shadow-sm border border-gray-100 flex items-center justify-center text-brand-blue">
+                        <i class="ph-fill ph-brain text-2xl"></i>
+                    </div>
+                    <div>
+                        <h4 class="text-xs font-bold text-gray-400 uppercase tracking-wider mb-1">2. Ángulo Psicológico</h4>
+                        <p class="text-gray-700 text-sm leading-relaxed">${idea.psychology}</p>
+                    </div>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-2">
+                    <div class="bg-white p-4 rounded-xl border border-gray-100 shadow-sm">
+                        <div class="flex items-center gap-2 mb-2">
+                            <i class="ph-bold ph-video-camera text-brand-accent"></i>
+                            <h4 class="text-xs font-bold text-brand-blue uppercase tracking-wider">Formato</h4>
+                        </div>
+                        <p class="text-gray-600 text-xs">${idea.format}</p>
+                    </div>
+                    <div class="bg-white p-4 rounded-xl border border-brand-blue/10 shadow-sm">
+                        <div class="flex items-center gap-2 mb-2">
+                            <i class="ph-bold ph-target text-brand-accent"></i>
+                            <h4 class="text-xs font-bold text-brand-blue uppercase tracking-wider">Objetivo / Ads</h4>
+                        </div>
+                        <p class="text-gray-600 text-xs">${idea.ads}</p>
+                    </div>
+                </div>
+            `;
+            
+            currentIndex = (currentIndex + 1) % currentBank.length;
+        }
+
+        btnRefresh.addEventListener('click', () => {
+            refreshClicks++;
+            if (refreshClicks >= 3) {
+                const modal = document.getElementById('conversion-modal');
+                modal.classList.remove('hidden');
+                setTimeout(() => {
+                    modal.classList.remove('opacity-0');
+                    document.getElementById('modal-content').classList.remove('scale-95');
+                }, 10);
+            } else {
+                renderCard();
+            }
+        });
+
+        document.getElementById('close-modal').addEventListener('click', closeModal);
+        document.getElementById('close-modal-text').addEventListener('click', closeModal);
+
+        function closeModal() {
+            const modal = document.getElementById('conversion-modal');
+            modal.classList.add('opacity-0');
+            document.getElementById('modal-content').classList.add('scale-95');
+            setTimeout(() => modal.classList.add('hidden'), 300);
+        }
+    </script>
+</body>
+</html>
